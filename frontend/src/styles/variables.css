@@ -1,0 +1,53 @@
+/* Design system tokens shared across public portfolio, AI Lab, and Admin Studio */
+:root {
+  /* Core palette (shared contract) */
+  --bg-void: #05070d;
+  --bg-surface: rgba(12, 17, 30, 0.72);
+  --bg-surface-strong: rgba(14, 20, 36, 0.92);
+  --border-glass: rgba(120, 170, 255, 0.16);
+  --text-primary: #eef2ff;
+  --text-secondary: #a3b1d1;
+  --text-muted: #6c7a9c;
+  --accent-cyan: #22d3ee;
+  --accent-violet: #8b5cf6;
+  --accent-emerald: #10b981;
+  --accent-amber: #f59e0b;
+  --accent-rose: #f43f5e;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+
+  /* Extended atmospheric & elevation tokens */
+  --bg-deep: #03040a;
+  --bg-elevated: rgba(20, 28, 50, 0.78);
+  --border-glass-strong: rgba(120, 170, 255, 0.32);
+  --border-cyan: rgba(34, 211, 238, 0.38);
+  --border-violet: rgba(139, 92, 246, 0.38);
+
+  --gradient-brand: linear-gradient(135deg, #22d3ee 0%, #6366f1 52%, #8b5cf6 100%);
+  --gradient-cyan-soft: linear-gradient(135deg, rgba(34, 211, 238, 0.18), rgba(139, 92, 246, 0.18));
+  --gradient-card-glow: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 211, 238, 0.08),
+    transparent 45%
+  );
+
+  --glow-cyan: 0 0 28px rgba(34, 211, 238, 0.28);
+  --glow-violet: 0 0 32px rgba(139, 92, 246, 0.28);
+  --shadow-glass: 0 18px 48px rgba(2, 5, 16, 0.56);
+  --shadow-card: 0 12px 32px rgba(2, 5, 16, 0.42);
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Layout */
+  --nav-height: 72px;
+  --container-max: 1220px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-out);
+  --transition-med: 320ms var(--ease-out);
+}
