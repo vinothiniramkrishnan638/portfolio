@@ -1,8 +1,8 @@
 # Deployment Guide (`vinothinidomainname.com`)
 
-This guide walks through deploying **Vinothini R — 3D AI Developer Portfolio** (`vinothini-3d-portfolio`) on free/open-source infrastructure and connecting the custom domain **`vinothinidomainname.com`**:
+This guide walks through deploying **Vinothini R — 3D AI Developer Portfolio** (`portfolio`, local folder `vinothini-3d-portfolio`) on free/open-source infrastructure and connecting the custom domain **`vinothinidomainname.com`**:
 
-- **GitHub Repository (public, MIT):** [github.com/vinothiniramkrishnan638/vinothini-3d-portfolio](https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio)
+- **GitHub Repository (public, MIT):** [github.com/vinothiniramkrishnan638/portfolio](https://github.com/vinothiniramkrishnan638/portfolio)
 - **Database (free forever, no credit card):** **TiDB Cloud Starter** (MySQL-compatible, TLS required)
 - **Backend API (free tier):** FastAPI on [Render project `prj-d9cs7fe1a83c739oo6sg`](https://dashboard.render.com/project/prj-d9cs7fe1a83c739oo6sg) using [`render.yaml`](../render.yaml) (`vinothini-3d-portfolio-api`)
 - **Frontend UI (free tier):** React + Vite + Three.js on [Vercel (`vinothini-projects`)](https://vercel.com/vinothini-projects) using [`frontend/vercel.json`](../frontend/vercel.json)
@@ -14,7 +14,7 @@ This guide walks through deploying **Vinothini R — 3D AI Developer Portfolio**
 
 ## 1. GitHub Repository Setup
 
-1. Ensure the public MIT repository exists at [`https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio`](https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio).
+1. Ensure the public MIT repository exists at [`https://github.com/vinothiniramkrishnan638/portfolio`](https://github.com/vinothiniramkrishnan638/portfolio).
 2. Verify `.env` and `*.db` files (such as `backend/portfolio_dev.db`) are **not** staged (`git status`).
 3. Push the project from `C:\Users\Vinothini R\.gemini\antigravity\scratch\vinothini-3d-portfolio`:
    ```bash
@@ -22,7 +22,7 @@ This guide walks through deploying **Vinothini R — 3D AI Developer Portfolio**
    git add .
    git commit -m "feat: initial Vinothini R 3D AI portfolio"
    git branch -M main
-   git remote add origin https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio.git
+   git remote add origin https://github.com/vinothiniramkrishnan638/portfolio.git
    git push -u origin main
    ```
 4. Check the **Actions** tab to confirm `.github/workflows/ci.yml` passes both **Frontend Build** and **Backend Compile & Tests**.
@@ -66,7 +66,7 @@ The backend uses **10 InnoDB `utf8mb4` tables**: `admin_users`, `profiles`, `pro
 
 The repository includes a ready-to-use Blueprint at [`render.yaml`](../render.yaml) targeting your Render project: [`https://dashboard.render.com/project/prj-d9cs7fe1a83c739oo6sg`](https://dashboard.render.com/project/prj-d9cs7fe1a83c739oo6sg).
 
-1. Open [Render](https://dashboard.render.com/project/prj-d9cs7fe1a83c739oo6sg) -> **Add new** -> **Blueprint** (or **Web Service** linked to `vinothiniramkrishnan638/vinothini-3d-portfolio`, Root Directory: `backend`).
+1. Open [Render](https://dashboard.render.com/project/prj-d9cs7fe1a83c739oo6sg) -> **Add new** -> **Blueprint** (or **Web Service** linked to `vinothiniramkrishnan638/portfolio`, Root Directory: `backend`).
 2. Render detects `render.yaml` (`vinothini-3d-portfolio-api`, `rootDir: backend`, `plan: free`, `healthCheckPath: /health`).
 3. Confirm / fill in environment variables:
    - `DATABASE_URL`: your TiDB Cloud Starter `mysql://...` or `mysql+pymysql://...` URL pointing to `portfolio_db`
@@ -98,7 +98,7 @@ The repository includes a ready-to-use Blueprint at [`render.yaml`](../render.ya
 [`frontend/vercel.json`](../frontend/vercel.json) configures Vite build output, SPA route rewrites (`/ai-lab`, `/admin`), immutable asset caching, and HTTP security headers.
 
 1. Open your Vercel team: [`https://vercel.com/vinothini-projects`](https://vercel.com/vinothini-projects) -> **Add New Project**.
-2. Import [`vinothiniramkrishnan638/vinothini-3d-portfolio`](https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio).
+2. Import [`vinothiniramkrishnan638/portfolio`](https://github.com/vinothiniramkrishnan638/portfolio).
 3. Set **Root Directory** to `frontend`.
 4. Confirm settings (auto-detected from `frontend/vercel.json`):
    - **Framework Preset:** Vite

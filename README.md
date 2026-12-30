@@ -90,7 +90,7 @@ Copy-Item .env.example .env
 
 **macOS / Linux:**
 ```bash
-cd vinothini-3d-portfolio
+cd portfolio  # local workspace folder may be vinothini-3d-portfolio
 cp .env.example .env
 ```
 
@@ -295,7 +295,7 @@ You can run open-weight models locally with zero API keys or external data shari
 
 Follow the step-by-step free-tier deployment guide in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** covering:
 
-1. GitHub repository & CI checks (`https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio`)
+1. GitHub repository & CI checks (`https://github.com/vinothiniramkrishnan638/portfolio`)
 2. Managed free-forever MySQL-compatible DB (**TiDB Cloud Starter** — TLS auto-enabled, all 10 tables; plus Oracle Cloud Always Free HeatWave & Raff alternatives)
 3. FastAPI backend on **Render** via [`render.yaml`](render.yaml) (`vinothini-3d-portfolio-api`, starting in `AI_PROVIDER=demo` mode)
 4. React/Vite frontend on **Vercel** (`https://vercel.com/vinothini-projects`) via [`frontend/vercel.json`](frontend/vercel.json)

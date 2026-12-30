@@ -1,6 +1,6 @@
 # Render Blueprint for Vinothini R's FastAPI backend (vinothinidomainname.com, free tier).
 # Render project: https://dashboard.render.com/project/prj-d9cs7fe1a83c739oo6sg
-# GitHub repo:    https://github.com/vinothiniramkrishnan638/vinothini-3d-portfolio
+# GitHub repo:    https://github.com/vinothiniramkrishnan638/portfolio
 # Deploy frontend on Vercel (https://vercel.com/vinothini-projects, Root Directory: frontend).
 # Set external MySQL-compatible DATABASE_URL from TiDB Cloud Starter (see docs/DEPLOYMENT.md).
 services:
