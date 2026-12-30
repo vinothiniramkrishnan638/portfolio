@@ -18,6 +18,7 @@ export default function Navbar({ brandName = 'Vinothini R' }) {
   const [aiStatus, setAiStatus] = useState({
     label: 'AI checking...',
     mode: 'demo',
+    title: 'Checking AI backend status...',
   });
   const location = useLocation();
   const navigate = useNavigate();
@@ -31,22 +32,41 @@ export default function Navbar({ brandName = 'Vinothini R' }) {
 
   useEffect(() => {
     let active = true;
-    getAIStatus()
-      .then((status) => {
-        if (!active || !status) return;
-        const provider = status.active_provider || 'demo';
-        const isDemo = Boolean(status.demo_mode) || provider === 'demo';
-        setAiStatus({
-          label: isDemo ? 'AI: Demo Mode' : `AI: ${provider.toUpperCase()}`,
-          mode: isDemo ? 'demo' : 'live',
+    let retryTimer = null;
+
+    const checkStatus = (attempt = 0) => {
+      getAIStatus()
+        .then((status) => {
+          if (!active || !status) return;
+          const provider = status.active_provider || 'demo';
+          const isDemo = Boolean(status.demo_mode) || provider === 'demo';
+          setAiStatus({
+            label: isDemo ? 'AI: Demo Mode' : `AI: ${provider.toUpperCase()}`,
+            mode: isDemo ? 'demo' : 'live',
+            title: isDemo
+              ? 'Demo fallback active — open AI Tools Lab to inspect provider status'
+              : `Connected to ${provider.toUpperCase()} — open AI Tools Lab`,
+          });
+        })
+        .catch(() => {
+          if (!active) return;
+          setAiStatus({
+            label: 'AI: Offline Demo',
+            mode: 'offline',
+            title: 'Live API is waking up or unreachable — open AI Tools Lab to retry',
+          });
+          if (attempt === 0) {
+            retryTimer = window.setTimeout(() => {
+              if (active) checkStatus(1);
+            }, 12000);
+          }
         });
-      })
-      .catch(() => {
-        if (!active) return;
-        setAiStatus({ label: 'AI: Offline Demo', mode: 'offline' });
-      });
+    };
+
+    checkStatus(0);
     return () => {
       active = false;
+      if (retryTimer) window.clearTimeout(retryTimer);
     };
   }, []);
 
@@ -125,7 +145,7 @@ export default function Navbar({ brandName = 'Vinothini R' }) {
             <Link
               to="/ai-lab"
               className="ai-status-pill"
-              title="Open AI Tools Lab to inspect active provider"
+              title={aiStatus.title}
             >
               <span
                 className={`ai-status-dot${

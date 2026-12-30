@@ -554,19 +554,28 @@ textarea.input-field {
   display: inline-flex;
   align-items: center;
   gap: 0.42rem;
-  padding: 0.32rem 0.72rem;
+  padding: 0.34rem 0.76rem;
   border-radius: 999px;
   border: 1px solid var(--border-glass);
   background: rgba(12, 17, 30, 0.72);
   font-size: 0.74rem;
   font-family: var(--font-mono);
+  line-height: 1;
   color: var(--text-secondary);
   white-space: nowrap;
+  flex-shrink: 0;
+  transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.ai-status-pill:hover {
+  border-color: var(--border-glass-strong);
+  color: var(--text-primary);
 }
 
 .ai-status-dot {
   width: 7px;
   height: 7px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--accent-emerald);
   box-shadow: 0 0 10px var(--accent-emerald);
@@ -1123,10 +1132,12 @@ textarea.input-field {
 
 /* Offline subtle banner */
 .offline-banner {
-  position: relative;
+  position: absolute;
+  top: calc(var(--nav-height) + 0.65rem);
+  left: 0;
+  right: 0;
   z-index: 5;
-  margin-top: calc(var(--nav-height) + 0.75rem);
-  margin-bottom: -1rem;
+  pointer-events: none;
 }
 
 .offline-banner__inner {
@@ -1134,16 +1145,27 @@ textarea.input-field {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.5rem 1rem;
+  padding: 0.44rem 1rem;
   border-radius: 999px;
-  border: 1px solid rgba(245, 158, 11, 0.34);
-  background: rgba(245, 158, 11, 0.09);
-  color: #fde68a;
-  font-size: 0.8rem;
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  background: rgba(12, 17, 30, 0.72);
+  color: #fcd34d;
+  font-size: 0.78rem;
   font-family: var(--font-mono);
+  line-height: 1.4;
   width: fit-content;
+  max-width: 100%;
   margin: 0 auto;
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.offline-banner__inner svg {
+  flex-shrink: 0;
+}
+
+.offline-banner__inner span {
+  background: transparent;
 }
 
 /* Error boundary screen */
@@ -1294,6 +1316,13 @@ textarea.input-field {
 
   .modal-body {
     padding: 1.35rem 1.25rem 1.5rem;
+  }
+
+  .offline-banner__inner {
+    border-radius: var(--radius-sm);
+    font-size: 0.72rem;
+    padding: 0.45rem 0.75rem;
+    text-align: center;
   }
 }
 

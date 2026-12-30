@@ -84,34 +84,46 @@ export default function HomePage({ onProfileLoaded }) {
 
   useEffect(() => {
     let active = true;
-    getPortfolio()
-      .then((data) => {
-        if (!active || !data) return;
-        const merged = {
-          profile: data.profile || FALLBACK_PORTFOLIO.profile,
-          projects: Array.isArray(data.projects) ? data.projects : FALLBACK_PORTFOLIO.projects,
-          skills: Array.isArray(data.skills) ? data.skills : FALLBACK_PORTFOLIO.skills,
-          experience: Array.isArray(data.experience)
-            ? data.experience
-            : FALLBACK_PORTFOLIO.experience,
-          education: Array.isArray(data.education)
-            ? data.education
-            : FALLBACK_PORTFOLIO.education,
-          certifications: Array.isArray(data.certifications)
-            ? data.certifications
-            : FALLBACK_PORTFOLIO.certifications,
-        };
-        setPortfolio(merged);
-        setUsingFallback(false);
-        onProfileLoaded?.(merged.profile);
-      })
-      .catch(() => {
-        if (!active) return;
-        setUsingFallback(true);
-        onProfileLoaded?.(FALLBACK_PORTFOLIO.profile);
-      });
+    let retryTimer = null;
+
+    const loadPortfolio = (attempt = 0) => {
+      getPortfolio()
+        .then((data) => {
+          if (!active || !data) return;
+          const merged = {
+            profile: data.profile || FALLBACK_PORTFOLIO.profile,
+            projects: Array.isArray(data.projects) ? data.projects : FALLBACK_PORTFOLIO.projects,
+            skills: Array.isArray(data.skills) ? data.skills : FALLBACK_PORTFOLIO.skills,
+            experience: Array.isArray(data.experience)
+              ? data.experience
+              : FALLBACK_PORTFOLIO.experience,
+            education: Array.isArray(data.education)
+              ? data.education
+              : FALLBACK_PORTFOLIO.education,
+            certifications: Array.isArray(data.certifications)
+              ? data.certifications
+              : FALLBACK_PORTFOLIO.certifications,
+          };
+          setPortfolio(merged);
+          setUsingFallback(false);
+          onProfileLoaded?.(merged.profile);
+        })
+        .catch(() => {
+          if (!active) return;
+          setUsingFallback(true);
+          onProfileLoaded?.(FALLBACK_PORTFOLIO.profile);
+          if (attempt === 0) {
+            retryTimer = window.setTimeout(() => {
+              if (active) loadPortfolio(1);
+            }, 12000);
+          }
+        });
+    };
+
+    loadPortfolio(0);
     return () => {
       active = false;
+      if (retryTimer) window.clearTimeout(retryTimer);
     };
   }, [onProfileLoaded]);
 
@@ -211,10 +223,10 @@ export default function HomePage({ onProfileLoaded }) {
       <Toast toast={toast} onDismiss={() => setToast(null)} />
 
       {usingFallback ? (
-        <div className="offline-banner section-container">
+        <div className="offline-banner section-container" role="status" aria-live="polite">
           <div className="offline-banner__inner">
-            <WifiOff size={14} />
-            <span>Previewing static portfolio data — start the FastAPI backend for live MySQL &amp; AI features.</span>
+            <WifiOff size={14} aria-hidden="true" />
+            <span>Previewing snapshot data — live API is waking up or unreachable.</span>
           </div>
         </div>
       ) : null}
@@ -284,7 +296,7 @@ export default function HomePage({ onProfileLoaded }) {
                   <span className="hero-terminal-key">&quot;developer&quot;</span>: <span className="hero-terminal-str">&quot;{profile.full_name}&quot;</span>,{`\n  `}
                   <span className="hero-terminal-key">&quot;role&quot;</span>: <span className="hero-terminal-str">&quot;{profile.headline}&quot;</span>,{`\n  `}
                   <span className="hero-terminal-key">&quot;stack&quot;</span>: [<span className="hero-terminal-accent">&quot;React JS&quot;</span>, <span className="hero-terminal-accent">&quot;FastAPI&quot;</span>, <span className="hero-terminal-accent">&quot;MySQL&quot;</span>],{`\n  `}
-                  <span className="hero-terminal-key">&quot;cloud&quot;</span>: [<span className="hero-terminal-str">&quot;Vercel&quot;</span>, <span className="hero-terminal-str">&quot;Render&quot;</span>, <span className="hero-terminal-str">&quot;Aiven&quot;</span>],{`\n  `}
+                  <span className="hero-terminal-key">&quot;cloud&quot;</span>: [<span className="hero-terminal-str">&quot;Vercel&quot;</span>, <span className="hero-terminal-str">&quot;Render&quot;</span>, <span className="hero-terminal-str">&quot;TiDB Cloud&quot;</span>],{`\n  `}
                   <span className="hero-terminal-key">&quot;projects&quot;</span>: {projects.length},{`\n  `}
                   <span className="hero-terminal-key">&quot;skills&quot;</span>: {skills.length},{`\n  `}
                   <span className="hero-terminal-key">&quot;certifications&quot;</span>: {certifications.length}
