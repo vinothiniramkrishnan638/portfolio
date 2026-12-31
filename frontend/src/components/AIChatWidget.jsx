@@ -77,7 +77,7 @@ const WELCOME_MESSAGE = {
   role: 'assistant',
   synthetic: true,
   content:
-    "Hi! I'm **Vinothini's Portfolio AI Assistant**. Ask me about Village Fresh, BIXOO optimization, tech stack, education, certifications, or how to get in touch.",
+    "Hi! I'm **Vinothini's Portfolio AI Assistant**. Ask me about Village Fresh, the Stackly internship, BIXOO optimization, tech stack, education, certifications, or how to get in touch.",
 };
 
 export default function AIChatWidget() {

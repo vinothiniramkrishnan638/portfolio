@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for checking out **Vinothini R — 3D AI Developer Portfolio** (`vinothinidomainname.com`)! This repository is open source under the [MIT License](LICENSE). Contributions that improve visual polish, accessibility, AI tooling, tests, or documentation are welcome.
+Thanks for checking out **Vinothini R — 3D AI Developer Portfolio** ([vinothini-3d-portfolio.vercel.app](https://vinothini-3d-portfolio.vercel.app))! This repository is open source under the [MIT License](LICENSE). Contributions that improve visual polish, accessibility, AI tooling, tests, or documentation are welcome.
 
 ## Development Workflow
 

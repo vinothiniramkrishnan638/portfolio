@@ -1160,6 +1160,22 @@ textarea.input-field {
   -webkit-backdrop-filter: blur(12px);
 }
 
+.offline-banner__inner--waking {
+  border-color: rgba(34, 211, 238, 0.28);
+  background: rgba(12, 17, 30, 0.68);
+  color: #a5f3fc;
+}
+
+.offline-banner__pulse {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+  box-shadow: 0 0 10px var(--accent-cyan);
+  animation: pulseDot 1.6s ease-in-out infinite;
+}
+
 .offline-banner__inner svg {
   flex-shrink: 0;
 }

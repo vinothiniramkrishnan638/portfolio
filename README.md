@@ -1,16 +1,20 @@
 # Vinothini R — 3D AI Developer Portfolio
 
-[![Website](https://img.shields.io/badge/Live-vinothinidomainname.com-22d3ee.svg)](https://vinothinidomainname.com)
+[![Website](https://img.shields.io/badge/Live-Vercel-22d3ee.svg)](https://vinothini-3d-portfolio.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688.svg)](https://fastapi.tiangolo.com/)
 [![React](https://img.shields.io/badge/Frontend-React%2018%20%2B%20Three.js-61dafb.svg)](https://react.dev/)
 [![MySQL 8](https://img.shields.io/badge/Database-MySQL%208-4479a1.svg)](https://www.mysql.com/)
 [![CI](https://img.shields.io/badge/CI-GitHub%20Actions-10b981.svg)](.github/workflows/ci.yml)
 
-Full-stack **3D AI-Powered Developer Portfolio** for **Vinothini R** ([vinothinidomainname.com](https://vinothinidomainname.com)) — **Full Stack Developer** (`React JS · Python FastAPI · MySQL`), based in Erode, Tamil Nadu.
+Full-stack **3D AI-Powered Developer Portfolio** for **Vinothini R** ([vinothini-3d-portfolio.vercel.app](https://vinothini-3d-portfolio.vercel.app)) — **Full Stack Developer** (`React JS · Python FastAPI · MySQL`), based in Erode, Tamil Nadu.
 
-- **Portfolio:** [vinothinidomainname.com](https://vinothinidomainname.com)
-- **GitHub:** [github.com/vinothiniramkrishnan638](https://github.com/vinothiniramkrishnan638)
+> Full Stack Developer building multi-module web applications with React JS (Vite), Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2. Shipped a live three-role delivery platform featuring separate JWT authentication, role-based access control, and cloud deployment on Vercel, Render, and Aiven. Experienced optimizing high-traffic APIs via pagination, MySQL indexing, separate list/detail endpoints, and skeleton loading, and independently turning written specifications into debugged, tested modules.
+
+- **Live Portfolio:** [vinothini-3d-portfolio.vercel.app](https://vinothini-3d-portfolio.vercel.app)
+- **Live API Health:** [vinothini-3d-portfolio-api.onrender.com/health](https://vinothini-3d-portfolio-api.onrender.com/health)
+- **Source Code:** [github.com/vinothiniramkrishnan638/portfolio](https://github.com/vinothiniramkrishnan638/portfolio)
+- **GitHub Profile:** [github.com/vinothiniramkrishnan638](https://github.com/vinothiniramkrishnan638)
 - **LinkedIn:** [linkedin.com/in/vinothini-ramakrishnan-111b8b333](https://www.linkedin.com/in/vinothini-ramakrishnan-111b8b333)
 - **Email:** [vinothiniramkrishnan638@gmail.com](mailto:vinothiniramkrishnan638@gmail.com)
 
@@ -34,7 +38,12 @@ Full-stack **3D AI-Powered Developer Portfolio** for **Vinothini R** ([vinothini
 2. **BIXOO — Order List Performance Optimization** (*Backend*) — Bounded pagination, indexed MySQL queries, slim list/detail endpoints, and skeleton loading states.
 3. **Admin Operations Portal** (*Frontend*) — Nested/protected React Router views, Admin & Staff RBAC, lazy-loaded routes, error boundaries, and unsaved-changes guards.
 4. **Shopping Cart Management (Redux Toolkit)** (*Frontend*) — Centralized `configureStore` / `createSlice` cart state with live quantity/subtotal/total calculations.
-5. **3D AI Developer Portfolio (`vinothinidomainname.com`)** (*AI & Full-Stack*) — This application: Three.js/R3F UI, FastAPI, MySQL 8, pluggable multi-provider AI, Docker Compose, Render, and Vercel.
+5. **3D AI Developer Portfolio** (*AI & Full-Stack*) — Live at [vinothini-3d-portfolio.vercel.app](https://vinothini-3d-portfolio.vercel.app): Three.js/R3F UI, FastAPI, MySQL 8 / TiDB Cloud, pluggable multi-provider AI, Docker Compose, Render, and Vercel.
+
+### Experience Included in Seed Data
+
+1. **Full Stack Developer Intern — Stackly** (`Jan 2026 – Oct 2026`, India) — Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification; completed and deployed a multi-role farm delivery platform across eight modules; resolved defects and independently verified each module against written specifications.
+2. **BI Developer — Sentient Scripts Pvt. Ltd.** (`Aug 2024 – Oct 2024`, India) — Supported reporting and data analysis initiatives.
 
 ---
 
@@ -55,6 +64,8 @@ flowchart LR
 ```
 
 Database schema (`database/schema.sql`) defines **10 InnoDB `utf8mb4` tables**: `admin_users`, `profiles`, `projects`, `skills`, `experiences`, `educations`, `certifications`, `contact_messages` (including nullable reply tracking columns `reply_subject`, `reply_body`, `replied_at`, `reply_delivery`), `ai_chat_logs`, and `ai_tool_logs`.
+
+For existing deployed MySQL / TiDB Cloud instances, run the idempotent sync script **`database/sync_resume_2026.sql`** to update `profiles`, `projects`, `skills`, and `experiences` (Stackly & Sentient Scripts) while leaving `admin_users`, `contact_messages`, `ai_chat_logs`, `ai_tool_logs`, `educations`, and `certifications` untouched.
 
 ---
 
@@ -228,7 +239,7 @@ You can run open-weight models locally with zero API keys or external data shari
 | `JWT_SECRET_KEY` | *(dev-only fallback)* | Signing secret for admin JWTs — **set a 32+ char random secret in production** |
 | `JWT_ALGORITHM` | `HS256` | JWT signing algorithm |
 | `JWT_EXPIRE_MINUTES` | `1440` | JWT token lifetime in minutes (default 24 hours) |
-| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000,http://localhost:8080` | Comma-separated allowed frontend origins (add `https://vinothinidomainname.com` in prod) |
+| `CORS_ORIGINS` | `http://localhost:5173,http://localhost:3000,http://localhost:8080` | Comma-separated allowed frontend origins (set `https://vinothini-3d-portfolio.vercel.app` in prod) |
 | `ADMIN_EMAIL` | `admin@example.com` | Initial seeded admin email |
 | `ADMIN_PASSWORD` | *(dev-only fallback)* | Initial seeded admin password — **MUST be changed via env vars in production** |
 | `ADMIN_NAME` | `Vinothini R` | Initial seeded admin display name |
@@ -291,16 +302,15 @@ You can run open-weight models locally with zero API keys or external data shari
 
 ---
 
-## Cloud Deployment (`vinothinidomainname.com`)
+## Cloud Deployment
 
-Follow the step-by-step free-tier deployment guide in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** covering:
+Live deployment is running on **Vercel** (`https://vinothini-3d-portfolio.vercel.app`) + **Render** (`https://vinothini-3d-portfolio-api.onrender.com`) + **TiDB Cloud Starter**. Follow the step-by-step free-tier deployment guide in **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** covering:
 
 1. GitHub repository & CI checks (`https://github.com/vinothiniramkrishnan638/portfolio`)
-2. Managed free-forever MySQL-compatible DB (**TiDB Cloud Starter** — TLS auto-enabled, all 10 tables; plus Oracle Cloud Always Free HeatWave & Raff alternatives)
-3. FastAPI backend on **Render** via [`render.yaml`](render.yaml) (`vinothini-3d-portfolio-api`, starting in `AI_PROVIDER=demo` mode)
+2. Managed free-forever MySQL-compatible DB (**TiDB Cloud Starter** — TLS auto-enabled, all 10 tables; plus Oracle Cloud Always Free HeatWave & Raff alternatives, and `database/sync_resume_2026.sql` for updating existing DBs)
+3. FastAPI backend on **Render** via [`render.yaml`](render.yaml) (`vinothini-3d-portfolio-api`, starting in `AI_PROVIDER=demo` mode) + optional **UptimeRobot** 10-minute `/health` keep-alive ping
 4. React/Vite frontend on **Vercel** (`https://vercel.com/vinothini-projects`) via [`frontend/vercel.json`](frontend/vercel.json)
-5. **Custom domain DNS (`vinothinidomainname.com`)**, SSL/HTTPS, CORS & environment checklist
-6. Self-hosted Docker Compose + Ollama guide and security checklist
+5. CORS & environment checklist, optional future custom domain DNS setup, self-hosted Docker Compose + Ollama guide, and security checklist
 
 ---
 

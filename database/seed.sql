@@ -1,4 +1,4 @@
--- MySQL 8 Idempotent Seed Data for Vinothini R (vinothinidomainname.com)
+-- MySQL 8 Idempotent Seed Data for Vinothini R (https://vinothini-3d-portfolio.vercel.app)
 -- Privacy: No phone numbers are stored in this seed file.
 -- Note: admin_users is seeded idempotently by backend/app/seed.py on startup
 -- using ADMIN_EMAIL, ADMIN_PASSWORD, and ADMIN_NAME environment variables so
@@ -22,7 +22,7 @@ SELECT
     'Vinothini R',
     'Full Stack Developer',
     'React JS · Python FastAPI · MySQL',
-    'Full Stack Developer building multi-module web applications across React JS (Vite), Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2. Shipped a live 3-role application (Customer, Admin, Delivery Partner) with separate JWT authentication, RBAC, and cloud deployment on Vercel, Render, and Aiven. Experienced in API performance tuning (pagination, MySQL indexing, slim list/detail endpoints, skeleton loading) and turning written specifications into debugged, tested modules independently.',
+    'Full Stack Developer building multi-module web applications with React JS (Vite), Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2. Shipped a live three-role delivery platform featuring separate JWT authentication, role-based access control, and cloud deployment on Vercel, Render, and Aiven. Experienced optimizing high-traffic APIs via pagination, MySQL indexing, separate list/detail endpoints, and skeleton loading, and independently turning written specifications into debugged, tested modules.',
     'Erode, Tamil Nadu',
     'vinothiniramkrishnan638@gmail.com',
     'https://github.com/vinothiniramkrishnan638',
@@ -44,14 +44,13 @@ VALUES
     'Village Fresh — Farm Products Delivery Platform',
     'village-fresh-farm-products-delivery-platform',
     'Live 3-role farm products delivery platform with independent JWT authentication, RBAC dashboards, and end-to-end order tracking.',
-    'Built 8 modules end-to-end across shopping, checkout, order tracking, admin management, and delivery partner operations. Deployed live on Vercel (React Vite frontend), Render (Python FastAPI API), and Aiven (managed MySQL), featuring three separate JWT auth systems for Customer, Admin, and Delivery Partner roles.',
+    'Engineered an end-to-end full-stack platform across eight modules unifying customer ordering, admin management, and delivery fulfillment. Features three separate JWT authentication contexts (Customer, Admin, Delivery Partner) and live deployment across Vercel, Render, and Aiven.',
     'Full-Stack',
     JSON_ARRAY('React (Vite)', 'Tailwind CSS', 'Python FastAPI', 'MySQL', 'JWT', 'Vercel', 'Render', 'Aiven'),
     JSON_ARRAY(
-        '8 modules end-to-end across shopping, checkout, tracking, admin, and delivery',
-        '3 independent JWT auth systems (Customer, Admin, Delivery Partner) with RBAC dashboards',
-        'Full CRUD catalog, cart, checkout, and addresses with multi-step order tracker synced from delivery partner portal',
-        'Live deployment across Vercel, Render, and Aiven managed MySQL'
+        'Engineered an end-to-end full-stack platform across eight modules unifying customer ordering, admin management, and delivery fulfillment, including catalog, cart, checkout, address CRUD, and a multi-step order tracking timeline.',
+        'Implemented three independent role-based authentication systems (Customer, Admin, Delivery Partner) with separate JWT contexts, dedicated dashboards, and a delivery-partner portal syncing status updates back to the customer tracker.',
+        'Deployed the application live end-to-end with the frontend on Vercel, backend on Render, and MySQL database on Aiven.'
     ),
     'https://github.com/vinothiniramkrishnan638/Farm-products-delivery-platform',
     'https://farm-products-delivery-platform.vercel.app',
@@ -63,14 +62,12 @@ VALUES
     'BIXOO — Order List Performance Optimization',
     'bixoo-order-list-performance-optimization',
     'Backend API and MySQL optimization focused on fast order listing, bounded pagination, and responsive UI loading states.',
-    'Optimized growing order list workloads using bounded pagination, indexed MySQL queries for filtering and sorting, and slim list-view payloads separated from full order-detail endpoints. Paired with frontend skeleton loading states to keep list navigation responsive under load.',
+    'Optimized a high-traffic order list backend with bounded pagination, indexed MySQL queries for filtering and sorting, slim list-view payloads separated from detail endpoints, and frontend skeleton loading states.',
     'Backend',
     JSON_ARRAY('Python FastAPI', 'MySQL', 'SQLAlchemy', 'Pagination', 'Indexing'),
     JSON_ARRAY(
-        'Bounded pagination for high-traffic growing order datasets',
-        'Indexed MySQL queries for efficient filtering and sorting',
-        'Slim list-view payloads with separate list and order-detail endpoints',
-        'Frontend skeleton loading states keeping UI responsive'
+        'Optimized a high-traffic order list backend with bounded pagination and indexed MySQL queries for efficient filtering and sorting as order data grew.',
+        'Trimmed list payloads with slim list-view responses, separated list and detail endpoints, and added frontend skeleton loading states to keep response times low and responsive.'
     ),
     '',
     '',
@@ -82,14 +79,12 @@ VALUES
     'Admin Operations Portal',
     'admin-operations-portal',
     'Role-aware React administration portal with nested protected routes, lazy loading, and error boundaries.',
-    'Designed a shared-layout operations portal with nested, protected, and dynamic routes powered by URL search params across users, reports, and settings modules. Implemented Admin and Staff RBAC, route-level error boundaries, lazy-loaded chunks, 404 catch-all handling, and unsaved-changes protection.',
+    'Built a shared dashboard layout with nested, protected, and dynamic routes powered by URL search parameters across users, reports, and settings pages, complete with Admin/Staff RBAC, lazy loading, error handling, and unsaved-changes protection.',
     'Frontend',
     JSON_ARRAY('React JS', 'React Router', 'RBAC', 'Lazy Loading'),
     JSON_ARRAY(
-        'Nested, protected, and dynamic routes with URL search params on shared layout (users, reports, settings)',
-        'Admin and Staff role-based access control',
-        'Lazy-loaded routes with route-level error boundaries',
-        '404 catch-all and unsaved-changes protection'
+        'Built a shared dashboard layout with nested, protected, and dynamic routes plus URL search parameters across users, reports, and settings pages.',
+        'Added role-based access control (Admin, Staff), lazy-loaded routes, route-level error handling, a 404 catch-all, and unsaved-changes protection.'
     ),
     '',
     '',
@@ -101,13 +96,11 @@ VALUES
     'Shopping Cart Management (Redux Toolkit)',
     'shopping-cart-management-redux-toolkit',
     'Centralized React shopping cart state management built with Redux Toolkit slices and live order totals.',
-    'Implemented clean, predictable e-commerce cart state using configureStore and createSlice with hooks-based selection and dispatch. Supports adding items, incrementing and decrementing quantities, removing individual products, clearing the cart, and displaying live item counts, subtotals, and totals.',
+    'Developed centralized cart state using Redux Toolkit (configureStore, createSlice, useSelector, useDispatch) with full item quantity controls and a live responsive summary of items, subtotal, and total price.',
     'Frontend',
     JSON_ARRAY('React JS', 'Redux Toolkit', 'CSS'),
     JSON_ARRAY(
-        'Centralized state via configureStore and createSlice',
-        'Add, increment/decrement quantity, remove, and clear items via useSelector/useDispatch',
-        'Live responsive summary of item count, subtotal, and total price'
+        'Developed centralized cart state (configureStore, createSlice, useSelector, useDispatch) supporting add, increment/decrement quantity, remove, and clear actions with a live responsive summary of items, subtotal, and total price.'
     ),
     '',
     '',
@@ -116,20 +109,20 @@ VALUES
     4
 ),
 (
-    '3D AI Developer Portfolio (vinothinidomainname.com)',
+    '3D AI Developer Portfolio',
     'vinothini-3d-ai-portfolio',
     'Interactive scroll-driven 3D developer portfolio with multi-provider AI tools lab and JWT-protected admin dashboard.',
-    'Full-stack personal developer portfolio powered by React (Vite), Three.js / React Three Fiber, Python FastAPI, MySQL, and Docker. Includes a grounded AI portfolio chatbot, AI Tools Lab (Code Explainer, Resume/JD Matcher, Prompt Enhancer), pluggable provider support (Gemini, OpenAI, Groq, Ollama, demo fallback), and a single-owner JWT Admin CMS with an AI project helper.',
+    'Full-stack personal developer portfolio built with React (Vite), Three.js / React Three Fiber, Python FastAPI, MySQL, and Docker. Deployed live with a grounded AI portfolio chatbot, AI Tools Lab, and a single-owner JWT Admin CMS.',
     'AI & Full-Stack',
     JSON_ARRAY('React (Vite)', 'Three.js', 'React Three Fiber', 'Python FastAPI', 'MySQL', 'JWT', 'Docker'),
     JSON_ARRAY(
         'Scroll-driven 3D journey with obsidian glassmorphism and WebGL fallback',
         'Pluggable multi-provider AI layer (Gemini, OpenAI, Groq, Ollama, grounded demo fallback)',
         'AI portfolio chatbot and AI Tools Lab (Code Explainer, Resume/JD Matcher, Prompt Enhancer)',
-        'Single-owner JWT Admin Dashboard with AI content helper'
+        'Single-owner JWT Admin Dashboard with AI content helper and reply composer'
     ),
-    'https://github.com/vinothiniramkrishnan638',
-    'https://vinothinidomainname.com',
+    'https://github.com/vinothiniramkrishnan638/portfolio',
+    'https://vinothini-3d-portfolio.vercel.app',
     '#22d3ee',
     1,
     5
@@ -167,11 +160,11 @@ INSERT INTO skills (name, category, proficiency, icon, display_order)
 SELECT 'REST API & CRUD', 'Backend', 92, 'server', 9 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'REST API & CRUD' AND category = 'Backend');
 INSERT INTO skills (name, category, proficiency, icon, display_order)
-SELECT 'JWT Auth & RBAC', 'Backend', 90, 'shield', 10 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'JWT Auth & RBAC' AND category = 'Backend');
-INSERT INTO skills (name, category, proficiency, icon, display_order)
-SELECT 'Pydantic v2', 'Backend', 88, 'check-circle', 11 FROM DUAL
+SELECT 'Pydantic v2', 'Backend', 88, 'check-circle', 10 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Pydantic v2' AND category = 'Backend');
+INSERT INTO skills (name, category, proficiency, icon, display_order)
+SELECT 'JWT Auth & RBAC', 'Backend', 90, 'shield', 11 FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'JWT Auth & RBAC' AND category = 'Backend');
 INSERT INTO skills (name, category, proficiency, icon, display_order)
 SELECT 'Node.js & Express', 'Backend', 72, 'cpu', 12 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Node.js & Express' AND category = 'Backend');
@@ -180,23 +173,39 @@ INSERT INTO skills (name, category, proficiency, icon, display_order)
 SELECT 'MySQL', 'Database', 90, 'database', 13 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'MySQL' AND category = 'Database');
 INSERT INTO skills (name, category, proficiency, icon, display_order)
-SELECT 'SQLAlchemy 2.0', 'Database', 88, 'table', 14 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'SQLAlchemy 2.0' AND category = 'Database');
+SELECT 'SQLAlchemy 2.0 (DeclarativeBase)', 'Database', 88, 'table', 14 FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'SQLAlchemy 2.0 (DeclarativeBase)' AND category = 'Database');
 INSERT INTO skills (name, category, proficiency, icon, display_order)
 SELECT 'MongoDB', 'Database', 70, 'hard-drive', 15 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'MongoDB' AND category = 'Database');
 
 INSERT INTO skills (name, category, proficiency, icon, display_order)
-SELECT 'Git & GitHub', 'Tools & Deployment', 88, 'git-merge', 16 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Git & GitHub' AND category = 'Tools & Deployment');
+SELECT 'VS Code & Git / GitHub', 'Tools & Deployment', 88, 'git-merge', 16 FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'VS Code & Git / GitHub' AND category = 'Tools & Deployment');
 INSERT INTO skills (name, category, proficiency, icon, display_order)
-SELECT 'Postman / Thunder Client', 'Tools & Deployment', 86, 'send', 17 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Postman / Thunder Client' AND category = 'Tools & Deployment');
+SELECT 'Postman / Thunder Client / MongoDB Compass', 'Tools & Deployment', 86, 'send', 17 FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Postman / Thunder Client / MongoDB Compass' AND category = 'Tools & Deployment');
 INSERT INTO skills (name, category, proficiency, icon, display_order)
 SELECT 'Vercel / Render / Netlify / Aiven', 'Tools & Deployment', 88, 'cloud', 18 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Vercel / Render / Netlify / Aiven' AND category = 'Tools & Deployment');
 
 -- Experience (2 items)
+INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
+SELECT
+    'Full Stack Developer Intern',
+    'Stackly',
+    'Jan 2026 – Oct 2026',
+    'India',
+    'Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification.',
+    JSON_ARRAY(
+        'Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.',
+        'Completed and deployed a multi-role farm delivery platform across eight development modules.',
+        'Resolved defects and independently verified each module against written specifications.'
+    ),
+    1
+FROM DUAL
+WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'Full Stack Developer Intern' AND company = 'Stackly');
+
 INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
 SELECT
     'BI Developer',
@@ -205,24 +214,9 @@ SELECT
     'India',
     'Supported reporting and data analysis initiatives.',
     JSON_ARRAY('Supported reporting and data analysis initiatives.'),
-    1
-FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'BI Developer' AND company = 'Sentient Scripts Pvt. Ltd.');
-
-INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
-SELECT
-    'Full Stack Development Upskilling',
-    'GUVI & Independent Projects',
-    'Oct 2024 – Dec 2025',
-    'Erode, Tamil Nadu',
-    'Strengthened full-stack engineering skills through structured coursework, certifications, and deployed end-to-end projects.',
-    JSON_ARRAY(
-        'Completed structured full-stack coursework and certifications via GUVI',
-        'Built and deployed end-to-end React JS, FastAPI, and MySQL web applications'
-    ),
     2
 FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'Full Stack Development Upskilling' AND company = 'GUVI & Independent Projects');
+WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'BI Developer' AND company = 'Sentient Scripts Pvt. Ltd.');
 
 -- Education (2 items)
 INSERT INTO educations (degree, institution, period, score, highlights, display_order)

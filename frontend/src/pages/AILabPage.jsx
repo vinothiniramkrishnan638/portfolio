@@ -136,20 +136,24 @@ LIMIT 20 OFFSET 0;`,
 ];
 
 const SAMPLE_RESUME = `Vinothini R — Full Stack Developer
-Location: Erode, Tamil Nadu | Email: vinothiniramkrishnan638@gmail.com
-Summary: Full Stack Developer building multi-module web applications across React JS (Vite), Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2.
+Location: Erode, Tamil Nadu | Email: vinothiniramkrishnan638@gmail.com | Portfolio: https://vinothini-3d-portfolio.vercel.app
+Summary: Full Stack Developer building multi-module web applications with React JS (Vite), Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2. Shipped a live three-role delivery platform featuring separate JWT authentication, role-based access control, and cloud deployment on Vercel, Render, and Aiven. Experienced optimizing high-traffic APIs via pagination, MySQL indexing, separate list/detail endpoints, and skeleton loading, and independently turning written specifications into debugged, tested modules.
 
-Skills: React JS (Vite), React Hooks & Router, Redux Toolkit, Tailwind CSS, HTML5 & CSS3, JavaScript (ES6+), Python, FastAPI, REST API & CRUD, JWT Auth & RBAC, Pydantic v2, Node.js & Express, MySQL, SQLAlchemy 2.0, MongoDB, Git & GitHub, Postman, Vercel, Render, Netlify, Aiven
-
-Projects:
-- Village Fresh — Farm Products Delivery Platform: Built 8 modules end-to-end with 3 separate JWT auth systems (Customer, Admin, Delivery Partner), RBAC dashboards, CRUD catalog/cart/checkout, and multi-step order tracking deployed live on Vercel, Render, and Aiven.
-- BIXOO — Order List Performance Optimization: Tuned high-traffic order APIs with bounded pagination, indexed MySQL queries, slim list/detail endpoints, and frontend skeleton loading states.
-- Admin Operations Portal: Built nested, protected, and lazy-loaded React Router views with RBAC, error boundaries, and unsaved-changes guards.
-- Shopping Cart Management (Redux Toolkit): Centralized cart state using configureStore and createSlice with live subtotal and quantity updates.
+Skills: React JS (Vite), React Hooks & Router, Redux Toolkit, Tailwind CSS, HTML5 & CSS3, JavaScript (ES6+), Python, FastAPI, REST API & CRUD, Pydantic v2, JWT Auth & RBAC, Node.js & Express, MySQL, SQLAlchemy 2.0 (DeclarativeBase), MongoDB, VS Code & Git / GitHub, Postman / Thunder Client / MongoDB Compass, Vercel / Render / Netlify / Aiven
 
 Experience:
-- BI Developer, Sentient Scripts Pvt. Ltd. (Aug 2024 – Oct 2024)
-- Full Stack Development Upskilling, GUVI & Independent Projects (Oct 2024 – Dec 2025)
+- Full Stack Developer Intern, Stackly (Jan 2026 – Oct 2026) — India
+  * Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.
+  * Completed and deployed a multi-role farm delivery platform across eight development modules.
+  * Resolved defects and independently verified each module against written specifications.
+- BI Developer, Sentient Scripts Pvt. Ltd. (Aug 2024 – Oct 2024) — India
+  * Supported reporting and data analysis initiatives.
+
+Projects:
+- Village Fresh — Farm Products Delivery Platform: Engineered an end-to-end platform across eight modules with three independent JWT auth systems (Customer, Admin, Delivery Partner), RBAC dashboards, catalog/cart/checkout/address CRUD, and order tracking deployed live on Vercel, Render, and Aiven.
+- BIXOO — Order List Performance Optimization: Optimized a high-traffic order list backend with bounded pagination, indexed MySQL queries, slim list-view payloads, separate list/detail endpoints, and frontend skeleton loading states.
+- Admin Operations Portal: Built a shared dashboard layout with nested, protected, and dynamic React Router routes, Admin/Staff RBAC, lazy loading, route-level error handling, 404 catch-all, and unsaved-changes protection.
+- Shopping Cart Management (Redux Toolkit): Developed centralized cart state (configureStore, createSlice, useSelector, useDispatch) with add/quantity/remove/clear actions and live summary totals.
 
 Education & Certifications:
 - MCA, Government Arts & Science College (2021–2023) — 80.10%

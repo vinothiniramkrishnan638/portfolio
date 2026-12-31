@@ -59,7 +59,7 @@ app = FastAPI(
     version="1.0.0",
     description=(
         "Backend API for Vinothini R's interactive 3D developer portfolio "
-        "(vinothinidomainname.com) with multi-provider AI lab and JWT admin panel."
+        "(https://vinothini-3d-portfolio.vercel.app) with multi-provider AI lab and JWT admin panel."
     ),
     lifespan=lifespan,
 )

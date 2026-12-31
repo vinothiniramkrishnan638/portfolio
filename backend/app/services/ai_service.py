@@ -29,7 +29,7 @@ from app.services.ai_providers import (
 
 logger = logging.getLogger(__name__)
 
-BRAND_DOMAIN = "vinothinidomainname.com"
+BRAND_DOMAIN = "vinothini-3d-portfolio.vercel.app"
 DEFAULT_OWNER = "Vinothini R"
 
 MAX_LOG_PREVIEW = 300
@@ -646,7 +646,7 @@ def _demo_chat_reply(message: str, snapshot: dict[str, Any]) -> str:
         lines.append("You can also submit a message directly via the Contact section on this portfolio.")
         return "\n".join(lines)
 
-    if any(word in query for word in ("experience", "career", "history", "company", "companies", "job", "role", "background", "work", "upskilling", "sentient")):
+    if any(word in query for word in ("experience", "career", "history", "company", "companies", "job", "role", "background", "work", "intern", "internship", "stackly", "sentient")):
         if not experience:
             return f"No work experience entries are currently stored for {owner}."
         lines = [f"Here is {owner}'s recorded experience ({len(experience)} role{'s' if len(experience) != 1 else ''}):"]

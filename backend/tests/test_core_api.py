@@ -114,12 +114,27 @@ def test_health_and_seeded_portfolio(client: TestClient, test_session_factory) -
     data = portfolio.json()
     assert data["profile"]["full_name"] == "Vinothini R"
     assert data["profile"]["email"] == "vinothiniramkrishnan638@gmail.com"
+    assert "three-role delivery platform" in data["profile"]["bio"]
     assert len(data["projects"]) == 5
+    assert data["projects"][4]["title"] == "3D AI Developer Portfolio"
+    assert data["projects"][4]["live_url"] == "https://vinothini-3d-portfolio.vercel.app"
+    assert data["projects"][4]["github_url"] == "https://github.com/vinothiniramkrishnan638/portfolio"
+    assert len(data["projects"][0]["highlights"]) == 3
+    assert len(data["projects"][1]["highlights"]) == 2
+    assert len(data["projects"][2]["highlights"]) == 2
+    assert len(data["projects"][3]["highlights"]) == 1
     assert len(data["skills"]) == 18
     assert len(data["experience"]) == 2
+    assert data["experience"][0]["company"] == "Stackly"
+    assert data["experience"][0]["role"] == "Full Stack Developer Intern"
+    assert data["experience"][0]["period"] == "Jan 2026 – Oct 2026"
+    assert len(data["experience"][0]["highlights"]) == 3
+    assert data["experience"][1]["company"] == "Sentient Scripts Pvt. Ltd."
     assert len(data["education"]) == 2
     assert len(data["certifications"]) == 2
     assert "alex " + "rivera" not in portfolio.text.lower()
+    assert "vinothinidomainname" + ".com" not in portfolio.text.lower()
+    assert "full stack development " + "upskilling" not in portfolio.text.lower()
 
     # Verify idempotent reseeding does not duplicate records
     with test_session_factory() as db:

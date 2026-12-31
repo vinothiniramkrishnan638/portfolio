@@ -20,12 +20,12 @@ export default function Footer({ profile }) {
             {profile?.subheadline || 'React JS · Python FastAPI · MySQL'}
             <br />
             <a
-              href="https://vinothinidomainname.com"
+              href="https://vinothini-3d-portfolio.vercel.app"
               target="_blank"
               rel="noopener noreferrer"
               style={{ color: 'var(--accent-cyan)', fontFamily: 'var(--font-mono)', fontSize: '0.82rem' }}
             >
-              vinothinidomainname.com
+              vinothini-3d-portfolio.vercel.app
             </a>
           </p>
           <div className="footer__socials">
@@ -121,7 +121,7 @@ export default function Footer({ profile }) {
       </div>
 
       <div className="footer__bottom">
-        <span>© {year} {fullName} · vinothinidomainname.com</span>
+        <span>© {year} {fullName} · vinothini-3d-portfolio.vercel.app</span>
         <span>Built with React · Three.js · FastAPI · MySQL</span>
       </div>
     </footer>

@@ -63,7 +63,8 @@ function Toast({ toast, onDismiss }) {
 
 export default function HomePage({ onProfileLoaded }) {
   const [portfolio, setPortfolio] = useState(FALLBACK_PORTFOLIO);
-  const [usingFallback, setUsingFallback] = useState(false);
+  // 'loading' | 'live' | 'waking' | 'offline'
+  const [apiState, setApiState] = useState('loading');
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const [skillsVisible, setSkillsVisible] = useState(false);
@@ -105,17 +106,19 @@ export default function HomePage({ onProfileLoaded }) {
               : FALLBACK_PORTFOLIO.certifications,
           };
           setPortfolio(merged);
-          setUsingFallback(false);
+          setApiState('live');
           onProfileLoaded?.(merged.profile);
         })
         .catch(() => {
           if (!active) return;
-          setUsingFallback(true);
           onProfileLoaded?.(FALLBACK_PORTFOLIO.profile);
           if (attempt === 0) {
+            setApiState('waking');
             retryTimer = window.setTimeout(() => {
               if (active) loadPortfolio(1);
             }, 12000);
+          } else {
+            setApiState('offline');
           }
         });
     };
@@ -222,7 +225,14 @@ export default function HomePage({ onProfileLoaded }) {
       <div className="cyber-grid-overlay" aria-hidden="true" />
       <Toast toast={toast} onDismiss={() => setToast(null)} />
 
-      {usingFallback ? (
+      {apiState === 'waking' ? (
+        <div className="offline-banner section-container" role="status" aria-live="polite">
+          <div className="offline-banner__inner offline-banner__inner--waking">
+            <span className="offline-banner__pulse" aria-hidden="true" />
+            <span>Waking live API…</span>
+          </div>
+        </div>
+      ) : apiState === 'offline' ? (
         <div className="offline-banner section-container" role="status" aria-live="polite">
           <div className="offline-banner__inner">
             <WifiOff size={14} aria-hidden="true" />
@@ -274,7 +284,7 @@ export default function HomePage({ onProfileLoaded }) {
                 </span>
                 <span className="hero-meta-item">
                   <Globe size={15} color="#8b5cf6" />
-                  vinothinidomainname.com
+                  vinothini-3d-portfolio.vercel.app
                 </span>
                 <span className="hero-meta-item">
                   <Layers size={15} color="#10b981" />
@@ -288,7 +298,7 @@ export default function HomePage({ onProfileLoaded }) {
                 <span className="hero-terminal-dot" style={{ background: '#f43f5e' }} />
                 <span className="hero-terminal-dot" style={{ background: '#f59e0b' }} />
                 <span className="hero-terminal-dot" style={{ background: '#10b981' }} />
-                <span className="hero-terminal-title">vinothinidomainname.com</span>
+                <span className="hero-terminal-title">vinothini-3d-portfolio.vercel.app</span>
               </div>
               <pre className="hero-terminal-code">
                 <code>
@@ -782,12 +792,12 @@ export default function HomePage({ onProfileLoaded }) {
                   <div>
                     <div className="contact-info__label">Website</div>
                     <a
-                      href="https://vinothinidomainname.com"
+                      href="https://vinothini-3d-portfolio.vercel.app"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="contact-info__value"
                     >
-                      vinothinidomainname.com
+                      vinothini-3d-portfolio.vercel.app
                     </a>
                   </div>
                 </div>

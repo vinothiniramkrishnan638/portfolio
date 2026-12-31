@@ -50,15 +50,21 @@ export default function Navbar({ brandName = 'Vinothini R' }) {
         })
         .catch(() => {
           if (!active) return;
-          setAiStatus({
-            label: 'AI: Offline Demo',
-            mode: 'offline',
-            title: 'Live API is waking up or unreachable — open AI Tools Lab to retry',
-          });
           if (attempt === 0) {
+            setAiStatus({
+              label: 'AI: Waking API…',
+              mode: 'demo',
+              title: 'Live API is waking up — retrying shortly',
+            });
             retryTimer = window.setTimeout(() => {
               if (active) checkStatus(1);
             }, 12000);
+          } else {
+            setAiStatus({
+              label: 'AI: Offline Demo',
+              mode: 'offline',
+              title: 'Live API is waking up or unreachable — open AI Tools Lab to retry',
+            });
           }
         });
     };

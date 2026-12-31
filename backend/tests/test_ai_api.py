@@ -67,7 +67,14 @@ def db_and_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             full_name="Vinothini R",
             headline="Full Stack Developer",
             subheadline="React JS · Python FastAPI · MySQL",
-            bio="Full Stack Developer building multi-module web apps across React JS, FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2.",
+            bio=(
+                "Full Stack Developer building multi-module web applications with React JS (Vite), "
+                "Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2. Shipped a live three-role "
+                "delivery platform featuring separate JWT authentication, role-based access control, "
+                "and cloud deployment on Vercel, Render, and Aiven. Experienced optimizing high-traffic "
+                "APIs via pagination, MySQL indexing, separate list/detail endpoints, and skeleton loading, "
+                "and independently turning written specifications into debugged, tested modules."
+            ),
             location="Erode, Tamil Nadu",
             email="vinothiniramkrishnan638@gmail.com",
             github_url="https://github.com/vinothiniramkrishnan638",
@@ -114,16 +121,34 @@ def db_and_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
             Skill(name="MySQL", category="Database", proficiency=90, icon="database", display_order=4),
         ]
     )
-    seed_db.add(
-        Experience(
-            role="BI Developer",
-            company="Sentient Scripts Pvt. Ltd.",
-            period="Aug 2024 – Oct 2024",
-            location="India",
-            description="Supported reporting and data analysis initiatives.",
-            highlights=["Delivered structured reporting dashboards"],
-            display_order=1,
-        )
+    seed_db.add_all(
+        [
+            Experience(
+                role="Full Stack Developer Intern",
+                company="Stackly",
+                period="Jan 2026 – Oct 2026",
+                location="India",
+                description=(
+                    "Developed full-stack modules across React JS, Python FastAPI, and MySQL "
+                    "from requirements through implementation, deployment, and verification."
+                ),
+                highlights=[
+                    "Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.",
+                    "Completed and deployed a multi-role farm delivery platform across eight development modules.",
+                    "Resolved defects and independently verified each module against written specifications.",
+                ],
+                display_order=1,
+            ),
+            Experience(
+                role="BI Developer",
+                company="Sentient Scripts Pvt. Ltd.",
+                period="Aug 2024 – Oct 2024",
+                location="India",
+                description="Supported reporting and data analysis initiatives.",
+                highlights=["Supported reporting and data analysis initiatives."],
+                display_order=2,
+            ),
+        ]
     )
     seed_db.add_all(
         [
@@ -265,9 +290,17 @@ def test_ai_chat_grounded_in_vinothini_portfolio_and_logged(db_and_client):
     assert "FastAPI" in data["reply"]
     assert any("Vinothini R" in prompt for prompt in data["suggested_prompts"])
 
-    exp_resp = client.post("/api/ai/chat", json={"message": "What is your work experience?"})
+    exp_resp = client.post("/api/ai/chat", json={"message": "What is your work experience and internship?"})
     assert exp_resp.status_code == 200
-    assert "Sentient Scripts" in exp_resp.json()["reply"]
+    exp_reply = exp_resp.json()["reply"]
+    assert "Stackly" in exp_reply
+    assert "Full Stack Developer Intern" in exp_reply
+    assert "Sentient Scripts" in exp_reply
+    assert "Upskilling" not in exp_reply
+
+    intern_resp = client.post("/api/ai/chat", json={"message": "Tell me about Stackly"})
+    assert intern_resp.status_code == 200
+    assert "Stackly" in intern_resp.json()["reply"]
 
     skills_resp = client.post("/api/ai/chat", json={"message": "List backend skills"})
     assert skills_resp.status_code == 200
@@ -289,7 +322,8 @@ def test_ai_chat_grounded_in_vinothini_portfolio_and_logged(db_and_client):
     assert contact_resp.status_code == 200
     contact_reply = contact_resp.json()["reply"]
     assert "vinothiniramkrishnan638@gmail.com" in contact_reply
-    assert "vinothinidomainname.com" in contact_reply
+    assert "vinothini-3d-portfolio.vercel.app" in contact_reply
+    assert "vinothinidomainname.com" not in contact_reply
     assert "Alex Rivera" not in contact_reply
     assert re.search(r"\b\d{10}\b", contact_reply) is None
 
@@ -297,7 +331,7 @@ def test_ai_chat_grounded_in_vinothini_portfolio_and_logged(db_and_client):
 
     with TestingSession() as db:
         logs = db.query(AIChatLog).all()
-        assert len(logs) == 5
+        assert len(logs) == 6
         assert logs[0].session_id == "sess-vino-1"
         assert logs[0].demo_mode is True
 
@@ -508,7 +542,9 @@ def test_live_provider_http_clients_context_and_fallback(db_and_client, monkeypa
     assert "Village Fresh" in fallback_resp.json()["reply"]
     assert seen_system_prompts
     sys_prompt = seen_system_prompts[0]
-    assert "vinothinidomainname.com" in sys_prompt
+    assert "vinothini-3d-portfolio.vercel.app" in sys_prompt
+    assert "vinothinidomainname.com" not in sys_prompt
+    assert "Stackly" in sys_prompt
     assert "## Education" in sys_prompt and "80.10%" in sys_prompt
     assert "## Certifications" in sys_prompt and "IIT-M Pravartak" in sys_prompt
     assert "Alex Rivera" not in sys_prompt
@@ -563,7 +599,8 @@ def test_admin_draft_reply_auth_tones_logging_and_fallback(db_and_client, monkey
         assert data["subject"] == "Re: Full Stack Developer Role"
         assert "Priya" in data["body"]
         assert "Vinothini R" in data["body"]
-        assert "vinothinidomainname.com" in data["body"]
+        assert "vinothini-3d-portfolio.vercel.app" in data["body"]
+        assert "vinothinidomainname.com" not in data["body"]
         assert "schedule a call next week" in data["body"]
         assert data["provider"] == "demo"
         assert data["model"] == ai_providers.DEMO_MODEL

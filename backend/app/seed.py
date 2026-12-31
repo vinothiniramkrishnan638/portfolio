@@ -13,13 +13,13 @@ DEFAULT_PROFILE = {
     "headline": "Full Stack Developer",
     "subheadline": "React JS · Python FastAPI · MySQL",
     "bio": (
-        "Full Stack Developer building multi-module web applications across "
+        "Full Stack Developer building multi-module web applications with "
         "React JS (Vite), Python FastAPI, MySQL, SQLAlchemy 2.0, and Pydantic v2. "
-        "Shipped a live 3-role application (Customer, Admin, Delivery Partner) with "
-        "separate JWT authentication, RBAC, and cloud deployment on Vercel, Render, "
-        "and Aiven. Experienced in API performance tuning (pagination, MySQL indexing, "
-        "slim list/detail endpoints, skeleton loading) and turning written specifications "
-        "into debugged, tested modules independently."
+        "Shipped a live three-role delivery platform featuring separate JWT "
+        "authentication, role-based access control, and cloud deployment on Vercel, "
+        "Render, and Aiven. Experienced optimizing high-traffic APIs via pagination, "
+        "MySQL indexing, separate list/detail endpoints, and skeleton loading, and "
+        "independently turning written specifications into debugged, tested modules."
     ),
     "location": "Erode, Tamil Nadu",
     "email": "vinothiniramkrishnan638@gmail.com",
@@ -39,11 +39,10 @@ DEFAULT_PROJECTS = [
             "authentication, RBAC dashboards, and end-to-end order tracking."
         ),
         "description": (
-            "Built 8 modules end-to-end across shopping, checkout, order tracking, "
-            "admin management, and delivery partner operations. Deployed live on "
-            "Vercel (React Vite frontend), Render (Python FastAPI API), and Aiven "
-            "(managed MySQL), featuring three separate JWT auth systems for Customer, "
-            "Admin, and Delivery Partner roles."
+            "Engineered an end-to-end full-stack platform across eight modules "
+            "unifying customer ordering, admin management, and delivery fulfillment. "
+            "Features three separate JWT authentication contexts (Customer, Admin, "
+            "Delivery Partner) and live deployment across Vercel, Render, and Aiven."
         ),
         "category": "Full-Stack",
         "tech_stack": [
@@ -57,10 +56,22 @@ DEFAULT_PROJECTS = [
             "Aiven",
         ],
         "highlights": [
-            "8 modules end-to-end across shopping, checkout, tracking, admin, and delivery",
-            "3 independent JWT auth systems (Customer, Admin, Delivery Partner) with RBAC dashboards",
-            "Full CRUD catalog, cart, checkout, and addresses with multi-step order tracker synced from delivery partner portal",
-            "Live deployment across Vercel, Render, and Aiven managed MySQL",
+            (
+                "Engineered an end-to-end full-stack platform across eight modules "
+                "unifying customer ordering, admin management, and delivery fulfillment, "
+                "including catalog, cart, checkout, address CRUD, and a multi-step order "
+                "tracking timeline."
+            ),
+            (
+                "Implemented three independent role-based authentication systems "
+                "(Customer, Admin, Delivery Partner) with separate JWT contexts, "
+                "dedicated dashboards, and a delivery-partner portal syncing status "
+                "updates back to the customer tracker."
+            ),
+            (
+                "Deployed the application live end-to-end with the frontend on Vercel, "
+                "backend on Render, and MySQL database on Aiven."
+            ),
         ],
         "github_url": "https://github.com/vinothiniramkrishnan638/Farm-products-delivery-platform",
         "live_url": "https://farm-products-delivery-platform.vercel.app",
@@ -76,18 +87,22 @@ DEFAULT_PROJECTS = [
             "bounded pagination, and responsive UI loading states."
         ),
         "description": (
-            "Optimized growing order list workloads using bounded pagination, indexed "
-            "MySQL queries for filtering and sorting, and slim list-view payloads "
-            "separated from full order-detail endpoints. Paired with frontend skeleton "
-            "loading states to keep list navigation responsive under load."
+            "Optimized a high-traffic order list backend with bounded pagination, "
+            "indexed MySQL queries for filtering and sorting, slim list-view payloads "
+            "separated from detail endpoints, and frontend skeleton loading states."
         ),
         "category": "Backend",
         "tech_stack": ["Python FastAPI", "MySQL", "SQLAlchemy", "Pagination", "Indexing"],
         "highlights": [
-            "Bounded pagination for high-traffic growing order datasets",
-            "Indexed MySQL queries for efficient filtering and sorting",
-            "Slim list-view payloads with separate list and order-detail endpoints",
-            "Frontend skeleton loading states keeping UI responsive",
+            (
+                "Optimized a high-traffic order list backend with bounded pagination and "
+                "indexed MySQL queries for efficient filtering and sorting as order data grew."
+            ),
+            (
+                "Trimmed list payloads with slim list-view responses, separated list and "
+                "detail endpoints, and added frontend skeleton loading states to keep "
+                "response times low and responsive."
+            ),
         ],
         "github_url": "",
         "live_url": "",
@@ -103,19 +118,22 @@ DEFAULT_PROJECTS = [
             "lazy loading, and error boundaries."
         ),
         "description": (
-            "Designed a shared-layout operations portal with nested, protected, and "
-            "dynamic routes powered by URL search params across users, reports, and "
-            "settings modules. Implemented Admin and Staff RBAC, route-level error "
-            "boundaries, lazy-loaded chunks, 404 catch-all handling, and "
+            "Built a shared dashboard layout with nested, protected, and dynamic routes "
+            "powered by URL search parameters across users, reports, and settings pages, "
+            "complete with Admin/Staff RBAC, lazy loading, error handling, and "
             "unsaved-changes protection."
         ),
         "category": "Frontend",
         "tech_stack": ["React JS", "React Router", "RBAC", "Lazy Loading"],
         "highlights": [
-            "Nested, protected, and dynamic routes with URL search params on shared layout (users, reports, settings)",
-            "Admin and Staff role-based access control",
-            "Lazy-loaded routes with route-level error boundaries",
-            "404 catch-all and unsaved-changes protection",
+            (
+                "Built a shared dashboard layout with nested, protected, and dynamic "
+                "routes plus URL search parameters across users, reports, and settings pages."
+            ),
+            (
+                "Added role-based access control (Admin, Staff), lazy-loaded routes, "
+                "route-level error handling, a 404 catch-all, and unsaved-changes protection."
+            ),
         ],
         "github_url": "",
         "live_url": "",
@@ -131,18 +149,19 @@ DEFAULT_PROJECTS = [
             "slices and live order totals."
         ),
         "description": (
-            "Implemented clean, predictable e-commerce cart state using configureStore "
-            "and createSlice with hooks-based selection and dispatch. Supports adding "
-            "items, incrementing and decrementing quantities, removing individual "
-            "products, clearing the cart, and displaying live item counts, subtotals, "
-            "and totals."
+            "Developed centralized cart state using Redux Toolkit (configureStore, "
+            "createSlice, useSelector, useDispatch) with full item quantity controls "
+            "and a live responsive summary of items, subtotal, and total price."
         ),
         "category": "Frontend",
         "tech_stack": ["React JS", "Redux Toolkit", "CSS"],
         "highlights": [
-            "Centralized state via configureStore and createSlice",
-            "Add, increment/decrement quantity, remove, and clear items via useSelector/useDispatch",
-            "Live responsive summary of item count, subtotal, and total price",
+            (
+                "Developed centralized cart state (configureStore, createSlice, "
+                "useSelector, useDispatch) supporting add, increment/decrement quantity, "
+                "remove, and clear actions with a live responsive summary of items, "
+                "subtotal, and total price."
+            ),
         ],
         "github_url": "",
         "live_url": "",
@@ -151,19 +170,17 @@ DEFAULT_PROJECTS = [
         "display_order": 4,
     },
     {
-        "title": "3D AI Developer Portfolio (vinothinidomainname.com)",
+        "title": "3D AI Developer Portfolio",
         "slug": "vinothini-3d-ai-portfolio",
         "summary": (
             "Interactive scroll-driven 3D developer portfolio with multi-provider "
             "AI tools lab and JWT-protected admin dashboard."
         ),
         "description": (
-            "Full-stack personal developer portfolio powered by React (Vite), "
+            "Full-stack personal developer portfolio built with React (Vite), "
             "Three.js / React Three Fiber, Python FastAPI, MySQL, and Docker. "
-            "Includes a grounded AI portfolio chatbot, AI Tools Lab (Code Explainer, "
-            "Resume/JD Matcher, Prompt Enhancer), pluggable provider support (Gemini, "
-            "OpenAI, Groq, Ollama, demo fallback), and a single-owner JWT Admin CMS "
-            "with an AI project helper."
+            "Deployed live with a grounded AI portfolio chatbot, AI Tools Lab, "
+            "and a single-owner JWT Admin CMS."
         ),
         "category": "AI & Full-Stack",
         "tech_stack": [
@@ -179,10 +196,10 @@ DEFAULT_PROJECTS = [
             "Scroll-driven 3D journey with obsidian glassmorphism and WebGL fallback",
             "Pluggable multi-provider AI layer (Gemini, OpenAI, Groq, Ollama, grounded demo fallback)",
             "AI portfolio chatbot and AI Tools Lab (Code Explainer, Resume/JD Matcher, Prompt Enhancer)",
-            "Single-owner JWT Admin Dashboard with AI content helper",
+            "Single-owner JWT Admin Dashboard with AI content helper and reply composer",
         ],
-        "github_url": "https://github.com/vinothiniramkrishnan638",
-        "live_url": "https://vinothinidomainname.com",
+        "github_url": "https://github.com/vinothiniramkrishnan638/portfolio",
+        "live_url": "https://vinothini-3d-portfolio.vercel.app",
         "accent_color": "#22d3ee",
         "featured": True,
         "display_order": 5,
@@ -199,18 +216,34 @@ DEFAULT_SKILLS = [
     {"name": "Python", "category": "Backend", "proficiency": 90, "icon": "terminal", "display_order": 7},
     {"name": "FastAPI", "category": "Backend", "proficiency": 92, "icon": "zap", "display_order": 8},
     {"name": "REST API & CRUD", "category": "Backend", "proficiency": 92, "icon": "server", "display_order": 9},
-    {"name": "JWT Auth & RBAC", "category": "Backend", "proficiency": 90, "icon": "shield", "display_order": 10},
-    {"name": "Pydantic v2", "category": "Backend", "proficiency": 88, "icon": "check-circle", "display_order": 11},
+    {"name": "Pydantic v2", "category": "Backend", "proficiency": 88, "icon": "check-circle", "display_order": 10},
+    {"name": "JWT Auth & RBAC", "category": "Backend", "proficiency": 90, "icon": "shield", "display_order": 11},
     {"name": "Node.js & Express", "category": "Backend", "proficiency": 72, "icon": "cpu", "display_order": 12},
     {"name": "MySQL", "category": "Database", "proficiency": 90, "icon": "database", "display_order": 13},
-    {"name": "SQLAlchemy 2.0", "category": "Database", "proficiency": 88, "icon": "table", "display_order": 14},
+    {"name": "SQLAlchemy 2.0 (DeclarativeBase)", "category": "Database", "proficiency": 88, "icon": "table", "display_order": 14},
     {"name": "MongoDB", "category": "Database", "proficiency": 70, "icon": "hard-drive", "display_order": 15},
-    {"name": "Git & GitHub", "category": "Tools & Deployment", "proficiency": 88, "icon": "git-merge", "display_order": 16},
-    {"name": "Postman / Thunder Client", "category": "Tools & Deployment", "proficiency": 86, "icon": "send", "display_order": 17},
+    {"name": "VS Code & Git / GitHub", "category": "Tools & Deployment", "proficiency": 88, "icon": "git-merge", "display_order": 16},
+    {"name": "Postman / Thunder Client / MongoDB Compass", "category": "Tools & Deployment", "proficiency": 86, "icon": "send", "display_order": 17},
     {"name": "Vercel / Render / Netlify / Aiven", "category": "Tools & Deployment", "proficiency": 88, "icon": "cloud", "display_order": 18},
 ]
 
 DEFAULT_EXPERIENCE = [
+    {
+        "role": "Full Stack Developer Intern",
+        "company": "Stackly",
+        "period": "Jan 2026 – Oct 2026",
+        "location": "India",
+        "description": (
+            "Developed full-stack modules across React JS, Python FastAPI, and MySQL "
+            "from requirements through implementation, deployment, and verification."
+        ),
+        "highlights": [
+            "Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.",
+            "Completed and deployed a multi-role farm delivery platform across eight development modules.",
+            "Resolved defects and independently verified each module against written specifications.",
+        ],
+        "display_order": 1,
+    },
     {
         "role": "BI Developer",
         "company": "Sentient Scripts Pvt. Ltd.",
@@ -218,21 +251,6 @@ DEFAULT_EXPERIENCE = [
         "location": "India",
         "description": "Supported reporting and data analysis initiatives.",
         "highlights": ["Supported reporting and data analysis initiatives."],
-        "display_order": 1,
-    },
-    {
-        "role": "Full Stack Development Upskilling",
-        "company": "GUVI & Independent Projects",
-        "period": "Oct 2024 – Dec 2025",
-        "location": "Erode, Tamil Nadu",
-        "description": (
-            "Strengthened full-stack engineering skills through structured coursework, "
-            "certifications, and deployed end-to-end projects."
-        ),
-        "highlights": [
-            "Completed structured full-stack coursework and certifications via GUVI",
-            "Built and deployed end-to-end React JS, FastAPI, and MySQL web applications",
-        ],
         "display_order": 2,
     },
 ]

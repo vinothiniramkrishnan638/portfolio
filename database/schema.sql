@@ -1,4 +1,4 @@
--- MySQL 8 Schema for Vinothini R — 3D AI Portfolio (vinothinidomainname.com)
+-- MySQL 8 Schema for Vinothini R — 3D AI Portfolio (https://vinothini-3d-portfolio.vercel.app)
 -- Charset: utf8mb4 / InnoDB (matches backend/app/models.py)
 
 CREATE TABLE IF NOT EXISTS admin_users (
