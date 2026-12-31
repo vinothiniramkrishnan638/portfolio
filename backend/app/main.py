@@ -14,7 +14,7 @@ import app.models  # noqa: F401 - register ORM models before create_all
 from app.config import settings
 from app.database import Base, SessionLocal, engine
 from app.routers import admin, ai, auth, public
-from app.seed import seed_database
+from app.seed import apply_one_time_migrations, seed_database
 
 _CONTACT_REPLY_COLUMNS: tuple[tuple[str, str], ...] = (
     ("reply_subject", "VARCHAR(200) NULL"),
@@ -48,6 +48,9 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
     if settings.AUTO_SEED:
         db = SessionLocal()
         try:
+            # Run one-time migrations BEFORE seed_database so legacy skills/slugs
+            # are renamed in place rather than duplicated by seeding.
+            apply_one_time_migrations(db)
             seed_database(db)
         finally:
             db.close()

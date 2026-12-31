@@ -23,9 +23,21 @@ from app.database import (  # noqa: E402
     get_db,
 )
 from app.main import app, ensure_contact_reply_columns  # noqa: E402
-from app.models import AIChatLog, AIToolLog  # noqa: E402
+from app.models import (  # noqa: E402
+    AdminUser,
+    AIChatLog,
+    AIToolLog,
+    Certification,
+    ContactMessage,
+    Education,
+    Experience,
+    Profile,
+    Project,
+    SchemaMigration,
+    Skill,
+)
 from app.security import hash_password, verify_password  # noqa: E402
-from app.seed import seed_database  # noqa: E402
+from app.seed import RESUME_MIGRATION_VERSION, apply_one_time_migrations, seed_database  # noqa: E402
 from sqlalchemy import inspect, text  # noqa: E402
 
 
@@ -786,3 +798,207 @@ def test_database_url_normalization_and_tls_helpers(
     sq_kwargs = _build_engine_kwargs(sqlite_url, ssl_enabled="true")
     assert sq_kwargs["connect_args"] == {"check_same_thread": False}
     assert "ssl" not in sq_kwargs["connect_args"]
+
+
+def test_one_time_resume_migration_preserves_future_admin_edits(tmp_path: Path) -> None:
+    mig_db = tmp_path / "migration_test.sqlite"
+    mig_engine = create_engine(
+        f"sqlite:///{mig_db.as_posix()}",
+        connect_args={"check_same_thread": False},
+        future=True,
+    )
+    MigSession = sessionmaker(bind=mig_engine, autocommit=False, autoflush=False)
+    Base.metadata.create_all(bind=mig_engine)
+
+    old_domain = "vinothinidomainname" + ".com"
+    old_exp_role = "Full Stack Development " + "Upskilling"
+
+    try:
+        with MigSession() as db:
+            # Seed legacy state + matching admin/message/edu/cert rows
+            db.add(
+                AdminUser(
+                    email=settings.ADMIN_EMAIL.strip().lower(),
+                    name="Vinothini R",
+                    password_hash=hash_password("TempTestPass123!"),
+                )
+            )
+            db.add(
+                ContactMessage(
+                    name="Recruiter",
+                    email="recruiter@example.com",
+                    subject="Hello",
+                    message="Keep this row untouched.",
+                )
+            )
+            db.add_all(
+                [
+                    Education(
+                        degree="MCA (Master of Computer Application)",
+                        institution="Government Arts & Science College",
+                        period="2021–2023",
+                        score="80.10%",
+                        highlights=[],
+                        display_order=1,
+                    ),
+                    Education(
+                        degree="B.Sc. Computer Science",
+                        institution="Gobi Arts and Science College",
+                        period="2018–2021",
+                        score="68.11%",
+                        highlights=[],
+                        display_order=2,
+                    ),
+                ]
+            )
+            db.add_all(
+                [
+                    Certification(
+                        title="IIT-M Pravartak Certified Full Stack Development with AI Tools",
+                        issuer="GUVI",
+                        date_label="Mar–Jun 2025",
+                        credential_url="",
+                        display_order=1,
+                    ),
+                    Certification(
+                        title="React JS, Advanced JavaScript, Database, HTML/CSS/Tailwind CSS, Node.js",
+                        issuer="GUVI Full Stack Programme",
+                        date_label="Jun 2025",
+                        credential_url="",
+                        display_order=2,
+                    ),
+                ]
+            )
+            db.add(
+                Profile(
+                    full_name="Vinothini R",
+                    headline="Full Stack Developer",
+                    subheadline="Old sub",
+                    bio="Legacy bio before 2026 sync.",
+                    location="Erode, Tamil Nadu",
+                    email="vinothiniramkrishnan638@gmail.com",
+                    github_url="https://github.com/vinothiniramkrishnan638",
+                    linkedin_url="https://www.linkedin.com/in/vinothini-ramakrishnan-111b8b333",
+                    twitter_url="",
+                    resume_url="https://example.com/keep-resume.pdf",
+                    availability_status="Open to Full-Stack Developer Roles",
+                )
+            )
+            db.add(
+                Project(
+                    title="Old Portfolio Title",
+                    slug="3d-ai-developer-portfolio",
+                    summary="Old summary",
+                    description="Old desc",
+                    category="AI & Full-Stack",
+                    tech_stack=["React"],
+                    highlights=["Old highlight"],
+                    github_url="https://github.com/vinothiniramkrishnan638",
+                    live_url=f"https://{old_domain}",
+                    accent_color="#22d3ee",
+                    featured=True,
+                    display_order=5,
+                )
+            )
+            db.add_all(
+                [
+                    Skill(
+                        name="SQLAlchemy 2.0",
+                        category="Database",
+                        proficiency=80,
+                        icon="table",
+                        display_order=14,
+                    ),
+                    Skill(
+                        name="Git & GitHub",
+                        category="Tools & Deployment",
+                        proficiency=80,
+                        icon="git-merge",
+                        display_order=16,
+                    ),
+                    Skill(
+                        name="Postman / Thunder Client",
+                        category="Tools & Deployment",
+                        proficiency=80,
+                        icon="send",
+                        display_order=17,
+                    ),
+                ]
+            )
+            db.add(
+                Experience(
+                    role=old_exp_role,
+                    company="GUVI & Independent Projects",
+                    period="Oct 2024 – Dec 2025",
+                    location="Erode, Tamil Nadu",
+                    description="Old upskilling role.",
+                    highlights=["Old bullet"],
+                    display_order=2,
+                )
+            )
+            db.add(
+                Experience(
+                    role="BI Developer",
+                    company="Sentient Scripts Pvt. Ltd.",
+                    period="Aug 2024 – Oct 2024",
+                    location="India",
+                    description="Old BI desc",
+                    highlights=["Old BI"],
+                    display_order=1,
+                )
+            )
+            db.commit()
+
+            # First run applies migration BEFORE seed_database (matching lifespan order)
+            assert apply_one_time_migrations(db) is True
+            seed_database(db)
+
+            assert db.query(SchemaMigration).filter_by(version=RESUME_MIGRATION_VERSION).first() is not None
+            assert db.query(Profile).count() == 1
+            prof = db.query(Profile).first()
+            assert "three-role delivery platform" in prof.bio
+            assert prof.resume_url == "https://example.com/keep-resume.pdf"
+
+            proj5 = db.query(Project).filter_by(slug="vinothini-3d-ai-portfolio").first()
+            assert proj5 is not None
+            assert proj5.live_url == "https://vinothini-3d-portfolio.vercel.app"
+            assert proj5.github_url == "https://github.com/vinothiniramkrishnan638/portfolio"
+            assert db.query(Project).filter_by(slug="3d-ai-developer-portfolio").first() is None
+            assert db.query(Project).count() == 5
+
+            skill_names = {s.name for s in db.query(Skill).all()}
+            assert db.query(Skill).count() == 18
+            assert "SQLAlchemy 2.0 (DeclarativeBase)" in skill_names
+            assert "VS Code & Git / GitHub" in skill_names
+            assert "Postman / Thunder Client / MongoDB Compass" in skill_names
+            assert "SQLAlchemy 2.0" not in skill_names
+            assert "Git & GitHub" not in skill_names
+            assert "Postman / Thunder Client" not in skill_names
+
+            exps = db.query(Experience).order_by(Experience.display_order.asc()).all()
+            assert len(exps) == 2
+            assert [(e.company, e.display_order) for e in exps] == [
+                ("Stackly", 1),
+                ("Sentient Scripts Pvt. Ltd.", 2),
+            ]
+            assert db.query(Experience).filter_by(role=old_exp_role).first() is None
+
+            # Protected tables untouched & exact row counts (no duplicates)
+            assert db.query(AdminUser).count() == 1
+            assert db.query(AdminUser).filter_by(email=settings.ADMIN_EMAIL.strip().lower()).first() is not None
+            assert db.query(ContactMessage).filter_by(message="Keep this row untouched.").first() is not None
+            assert db.query(Education).count() == 2
+            assert db.query(Certification).count() == 2
+
+            # Simulate custom /admin edit after migration
+            prof.location = "Chennai, India"
+            exps[0].description = "Custom admin edit preserved."
+            db.commit()
+
+            # Second run must be a no-op and preserve custom /admin edits
+            assert apply_one_time_migrations(db) is False
+            db.expire_all()
+            assert db.query(Profile).first().location == "Chennai, India"
+            assert db.query(Experience).filter_by(company="Stackly").first().description == "Custom admin edit preserved."
+    finally:
+        mig_engine.dispose()
