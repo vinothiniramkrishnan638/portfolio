@@ -144,28 +144,13 @@ export const FALLBACK_PORTFOLIO = {
   experience: [
     {
       id: 1,
-      role: 'Full Stack Developer Intern',
-      company: 'Stackly',
-      period: 'Jan 2026 – Oct 2026',
-      location: 'India',
-      description:
-        'Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification.',
-      highlights: [
-        'Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.',
-        'Completed and deployed a multi-role farm delivery platform across eight development modules.',
-        'Resolved defects and independently verified each module against written specifications.',
-      ],
-      display_order: 1,
-    },
-    {
-      id: 2,
       role: 'BI Developer',
       company: 'Sentient Scripts Pvt. Ltd.',
       period: 'Aug 2024 – Oct 2024',
       location: 'India',
       description: 'Supported reporting and data analysis initiatives.',
       highlights: ['Supported reporting and data analysis initiatives.'],
-      display_order: 2,
+      display_order: 1,
     },
   ],
   education: [
@@ -210,7 +195,7 @@ export const FALLBACK_PORTFOLIO = {
 
 export const STARTER_PROMPTS = [
   'Tell me about Village Fresh platform',
-  'Tell me about the Stackly internship',
   'How did Vinothini optimize BIXOO orders?',
   'Summarize education & certifications',
+  'What is Vinothini’s tech stack?',
 ];

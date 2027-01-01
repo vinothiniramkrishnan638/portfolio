@@ -42,8 +42,7 @@ Full-stack **3D AI-Powered Developer Portfolio** for **Vinothini R** ([vinothini
 
 ### Experience Included in Seed Data
 
-1. **Full Stack Developer Intern — Stackly** (`Jan 2026 – Oct 2026`, India) — Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification; completed and deployed a multi-role farm delivery platform across eight modules; resolved defects and independently verified each module against written specifications.
-2. **BI Developer — Sentient Scripts Pvt. Ltd.** (`Aug 2024 – Oct 2024`, India) — Supported reporting and data analysis initiatives.
+1. **BI Developer — Sentient Scripts Pvt. Ltd.** (`Aug 2024 – Oct 2024`, India) — Supported reporting and data analysis initiatives.
 
 ---
 
@@ -65,7 +64,7 @@ flowchart LR
 
 Database schema (`database/schema.sql`) defines **10 InnoDB `utf8mb4` tables**: `admin_users`, `profiles`, `projects`, `skills`, `experiences`, `educations`, `certifications`, `contact_messages` (including nullable reply tracking columns `reply_subject`, `reply_body`, `replied_at`, `reply_delivery`), `ai_chat_logs`, and `ai_tool_logs`.
 
-For existing deployed MySQL / TiDB Cloud instances, run the idempotent sync script **`database/sync_resume_2026.sql`** to update `profiles`, `projects`, `skills`, and `experiences` (Stackly & Sentient Scripts) while leaving `admin_users`, `contact_messages`, `ai_chat_logs`, `ai_tool_logs`, `educations`, and `certifications` untouched.
+For existing deployed MySQL / TiDB Cloud instances, run the idempotent sync script **`database/sync_resume_2026.sql`** to update `profiles`, `projects`, `skills`, and `experiences` while leaving `admin_users`, `contact_messages`, `ai_chat_logs`, `ai_tool_logs`, `educations`, and `certifications` untouched.
 
 ---
 

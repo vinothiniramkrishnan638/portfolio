@@ -124,22 +124,6 @@ def db_and_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     seed_db.add_all(
         [
             Experience(
-                role="Full Stack Developer Intern",
-                company="Stackly",
-                period="Jan 2026 – Oct 2026",
-                location="India",
-                description=(
-                    "Developed full-stack modules across React JS, Python FastAPI, and MySQL "
-                    "from requirements through implementation, deployment, and verification."
-                ),
-                highlights=[
-                    "Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.",
-                    "Completed and deployed a multi-role farm delivery platform across eight development modules.",
-                    "Resolved defects and independently verified each module against written specifications.",
-                ],
-                display_order=1,
-            ),
-            Experience(
                 role="BI Developer",
                 company="Sentient Scripts Pvt. Ltd.",
                 period="Aug 2024 – Oct 2024",
@@ -290,17 +274,13 @@ def test_ai_chat_grounded_in_vinothini_portfolio_and_logged(db_and_client):
     assert "FastAPI" in data["reply"]
     assert any("Vinothini R" in prompt for prompt in data["suggested_prompts"])
 
-    exp_resp = client.post("/api/ai/chat", json={"message": "What is your work experience and internship?"})
+    exp_resp = client.post("/api/ai/chat", json={"message": "What is your work experience?"})
     assert exp_resp.status_code == 200
     exp_reply = exp_resp.json()["reply"]
-    assert "Stackly" in exp_reply
-    assert "Full Stack Developer Intern" in exp_reply
     assert "Sentient Scripts" in exp_reply
+    assert "BI Developer" in exp_reply
+    assert "Stack" + "ly" not in exp_reply
     assert "Upskilling" not in exp_reply
-
-    intern_resp = client.post("/api/ai/chat", json={"message": "Tell me about Stackly"})
-    assert intern_resp.status_code == 200
-    assert "Stackly" in intern_resp.json()["reply"]
 
     skills_resp = client.post("/api/ai/chat", json={"message": "List backend skills"})
     assert skills_resp.status_code == 200
@@ -331,7 +311,7 @@ def test_ai_chat_grounded_in_vinothini_portfolio_and_logged(db_and_client):
 
     with TestingSession() as db:
         logs = db.query(AIChatLog).all()
-        assert len(logs) == 6
+        assert len(logs) == 5
         assert logs[0].session_id == "sess-vino-1"
         assert logs[0].demo_mode is True
 
@@ -544,7 +524,8 @@ def test_live_provider_http_clients_context_and_fallback(db_and_client, monkeypa
     sys_prompt = seen_system_prompts[0]
     assert "vinothini-3d-portfolio.vercel.app" in sys_prompt
     assert "vinothinidomainname.com" not in sys_prompt
-    assert "Stackly" in sys_prompt
+    assert "Sentient Scripts" in sys_prompt
+    assert "Stack" + "ly" not in sys_prompt
     assert "## Education" in sys_prompt and "80.10%" in sys_prompt
     assert "## Certifications" in sys_prompt and "IIT-M Pravartak" in sys_prompt
     assert "Alex Rivera" not in sys_prompt

@@ -136,17 +136,16 @@ def test_health_and_seeded_portfolio(client: TestClient, test_session_factory) -
     assert len(data["projects"][2]["highlights"]) == 2
     assert len(data["projects"][3]["highlights"]) == 1
     assert len(data["skills"]) == 18
-    assert len(data["experience"]) == 2
-    assert data["experience"][0]["company"] == "Stackly"
-    assert data["experience"][0]["role"] == "Full Stack Developer Intern"
-    assert data["experience"][0]["period"] == "Jan 2026 – Oct 2026"
-    assert len(data["experience"][0]["highlights"]) == 3
-    assert data["experience"][1]["company"] == "Sentient Scripts Pvt. Ltd."
+    assert len(data["experience"]) == 1
+    assert data["experience"][0]["company"] == "Sentient Scripts Pvt. Ltd."
+    assert data["experience"][0]["role"] == "BI Developer"
+    assert data["experience"][0]["display_order"] == 1
     assert len(data["education"]) == 2
     assert len(data["certifications"]) == 2
     assert "alex " + "rivera" not in portfolio.text.lower()
     assert "vinothinidomainname" + ".com" not in portfolio.text.lower()
     assert "full stack development " + "upskilling" not in portfolio.text.lower()
+    assert "stack" + "ly" not in portfolio.text.lower()
 
     # Verify idempotent reseeding does not duplicate records
     with test_session_factory() as db:
@@ -154,7 +153,7 @@ def test_health_and_seeded_portfolio(client: TestClient, test_session_factory) -
     portfolio_again = client.get("/api/portfolio").json()
     assert len(portfolio_again["projects"]) == 5
     assert len(portfolio_again["skills"]) == 18
-    assert len(portfolio_again["experience"]) == 2
+    assert len(portfolio_again["experience"]) == 1
     assert len(portfolio_again["education"]) == 2
     assert len(portfolio_again["certifications"]) == 2
 
@@ -182,7 +181,7 @@ def test_public_project_skill_experience_education_certs_and_404(client: TestCli
 
     exp = client.get("/api/experience")
     assert exp.status_code == 200
-    assert len(exp.json()) == 2
+    assert len(exp.json()) == 1
 
     edu = client.get("/api/education")
     assert edu.status_code == 200
@@ -464,7 +463,7 @@ def test_admin_skills_experience_education_certs_messages_stats_and_ai_logs(
     stats_before = client.get("/api/admin/stats", headers=headers).json()
     assert stats_before["projects"] == 5
     assert stats_before["skills"] == 19
-    assert stats_before["experience"] == 3
+    assert stats_before["experience"] == 2
     assert stats_before["education"] == 3
     assert stats_before["certifications"] == 3
     assert stats_before["messages"] >= 1
@@ -954,6 +953,7 @@ def test_one_time_resume_migration_preserves_future_admin_edits(tmp_path: Path) 
             seed_database(db)
 
             assert db.query(SchemaMigration).filter_by(version=RESUME_MIGRATION_VERSION).first() is not None
+            assert db.query(SchemaMigration).filter_by(version="2027_remove_stackly_v1").first() is not None
             assert db.query(Profile).count() == 1
             prof = db.query(Profile).first()
             assert "three-role delivery platform" in prof.bio
@@ -976,12 +976,12 @@ def test_one_time_resume_migration_preserves_future_admin_edits(tmp_path: Path) 
             assert "Postman / Thunder Client" not in skill_names
 
             exps = db.query(Experience).order_by(Experience.display_order.asc()).all()
-            assert len(exps) == 2
+            assert len(exps) == 1
             assert [(e.company, e.display_order) for e in exps] == [
-                ("Stackly", 1),
-                ("Sentient Scripts Pvt. Ltd.", 2),
+                ("Sentient Scripts Pvt. Ltd.", 1),
             ]
             assert db.query(Experience).filter_by(role=old_exp_role).first() is None
+            assert db.query(Experience).filter_by(company="Stack" + "ly").first() is None
 
             # Protected tables untouched & exact row counts (no duplicates)
             assert db.query(AdminUser).count() == 1
@@ -999,6 +999,6 @@ def test_one_time_resume_migration_preserves_future_admin_edits(tmp_path: Path) 
             assert apply_one_time_migrations(db) is False
             db.expire_all()
             assert db.query(Profile).first().location == "Chennai, India"
-            assert db.query(Experience).filter_by(company="Stackly").first().description == "Custom admin edit preserved."
+            assert db.query(Experience).filter_by(company="Sentient Scripts Pvt. Ltd.").first().description == "Custom admin edit preserved."
     finally:
         mig_engine.dispose()

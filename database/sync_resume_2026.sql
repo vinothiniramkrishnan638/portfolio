@@ -241,37 +241,9 @@ UPDATE skills SET proficiency = 88, display_order = 16 WHERE name = 'VS Code & G
 UPDATE skills SET proficiency = 86, display_order = 17 WHERE name = 'Postman / Thunder Client / MongoDB Compass' AND category = 'Tools & Deployment';
 UPDATE skills SET proficiency = 88, display_order = 18 WHERE name = 'Vercel / Render / Netlify / Aiven' AND category = 'Tools & Deployment';
 
--- 4. Experience (remove old upskilling entry, upsert Stackly #1 and Sentient Scripts #2)
+-- 4. Experience (remove deprecated entries, keep Sentient Scripts #1)
 DELETE FROM experiences WHERE role = 'Full Stack Development Upskilling';
-
-UPDATE experiences
-SET
-    period = 'Jan 2026 – Oct 2026',
-    location = 'India',
-    description = 'Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification.',
-    highlights = JSON_ARRAY(
-        'Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.',
-        'Completed and deployed a multi-role farm delivery platform across eight development modules.',
-        'Resolved defects and independently verified each module against written specifications.'
-    ),
-    display_order = 1
-WHERE role = 'Full Stack Developer Intern' AND company = 'Stackly';
-
-INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
-SELECT
-    'Full Stack Developer Intern',
-    'Stackly',
-    'Jan 2026 – Oct 2026',
-    'India',
-    'Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification.',
-    JSON_ARRAY(
-        'Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.',
-        'Completed and deployed a multi-role farm delivery platform across eight development modules.',
-        'Resolved defects and independently verified each module against written specifications.'
-    ),
-    1
-FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'Full Stack Developer Intern' AND company = 'Stackly');
+DELETE FROM experiences WHERE company = 'Stackly';
 
 UPDATE experiences
 SET
@@ -279,7 +251,7 @@ SET
     location = 'India',
     description = 'Supported reporting and data analysis initiatives.',
     highlights = JSON_ARRAY('Supported reporting and data analysis initiatives.'),
-    display_order = 2
+    display_order = 1
 WHERE role = 'BI Developer' AND company = 'Sentient Scripts Pvt. Ltd.';
 
 INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
@@ -290,6 +262,6 @@ SELECT
     'India',
     'Supported reporting and data analysis initiatives.',
     JSON_ARRAY('Supported reporting and data analysis initiatives.'),
-    2
+    1
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'BI Developer' AND company = 'Sentient Scripts Pvt. Ltd.');

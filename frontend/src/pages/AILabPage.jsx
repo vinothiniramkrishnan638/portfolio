@@ -142,10 +142,6 @@ Summary: Full Stack Developer building multi-module web applications with React 
 Skills: React JS (Vite), React Hooks & Router, Redux Toolkit, Tailwind CSS, HTML5 & CSS3, JavaScript (ES6+), Python, FastAPI, REST API & CRUD, Pydantic v2, JWT Auth & RBAC, Node.js & Express, MySQL, SQLAlchemy 2.0 (DeclarativeBase), MongoDB, VS Code & Git / GitHub, Postman / Thunder Client / MongoDB Compass, Vercel / Render / Netlify / Aiven
 
 Experience:
-- Full Stack Developer Intern, Stackly (Jan 2026 – Oct 2026) — India
-  * Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.
-  * Completed and deployed a multi-role farm delivery platform across eight development modules.
-  * Resolved defects and independently verified each module against written specifications.
 - BI Developer, Sentient Scripts Pvt. Ltd. (Aug 2024 – Oct 2024) — India
   * Supported reporting and data analysis initiatives.
 

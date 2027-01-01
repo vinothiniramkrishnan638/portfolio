@@ -238,29 +238,13 @@ DEFAULT_SKILLS = [
 
 DEFAULT_EXPERIENCE = [
     {
-        "role": "Full Stack Developer Intern",
-        "company": "Stackly",
-        "period": "Jan 2026 – Oct 2026",
-        "location": "India",
-        "description": (
-            "Developed full-stack modules across React JS, Python FastAPI, and MySQL "
-            "from requirements through implementation, deployment, and verification."
-        ),
-        "highlights": [
-            "Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.",
-            "Completed and deployed a multi-role farm delivery platform across eight development modules.",
-            "Resolved defects and independently verified each module against written specifications.",
-        ],
-        "display_order": 1,
-    },
-    {
         "role": "BI Developer",
         "company": "Sentient Scripts Pvt. Ltd.",
         "period": "Aug 2024 – Oct 2024",
         "location": "India",
         "description": "Supported reporting and data analysis initiatives.",
         "highlights": ["Supported reporting and data analysis initiatives."],
-        "display_order": 2,
+        "display_order": 1,
     },
 ]
 
@@ -359,6 +343,7 @@ def seed_database(db: Session) -> None:
 
 
 RESUME_MIGRATION_VERSION = "2026_resume_stackly_v1"
+REMOVE_STACKLY_MIGRATION_VERSION = "2027_remove_stackly_v1"
 
 _LEGACY_SKILL_RENAMES: tuple[tuple[str, str, str], ...] = (
     ("SQLAlchemy 2.0", "Database", "SQLAlchemy 2.0 (DeclarativeBase)"),
@@ -368,111 +353,142 @@ _LEGACY_SKILL_RENAMES: tuple[tuple[str, str, str], ...] = (
 
 
 def apply_one_time_migrations(db: Session) -> bool:
-    """Apply the one-time 2026 resume/Stackly DB sync exactly once.
+    """Apply pending one-time data migrations exactly once.
 
-    Returns True when applied, or False if already recorded in schema_migrations
-    (protecting any subsequent /admin edits forever). Never modifies admin_users,
-    contact_messages, ai_chat_logs, ai_tool_logs, educations, or certifications.
+    Returns True when any migration was applied, or False if all are already
+    recorded in schema_migrations (protecting subsequent /admin edits forever).
+    Never modifies admin_users, contact_messages, ai_chat_logs, ai_tool_logs,
+    educations, or certifications.
     """
-    already_applied = (
+    applied_any = False
+
+    if (
         db.query(SchemaMigration)
         .filter(SchemaMigration.version == RESUME_MIGRATION_VERSION)
         .first()
-    )
-    if already_applied is not None:
-        return False
-
-    # 1. Profile
-    profile = db.query(Profile).order_by(Profile.id.asc()).first()
-    if profile is None:
-        db.add(Profile(**DEFAULT_PROFILE))
-    else:
-        for field in (
-            "full_name",
-            "headline",
-            "subheadline",
-            "bio",
-            "location",
-            "email",
-            "github_url",
-            "linkedin_url",
-            "availability_status",
-        ):
-            setattr(profile, field, DEFAULT_PROFILE[field])
-
-    # 2. Projects (normalize legacy portfolio slug if present, then upsert 5 projects)
-    has_new_slug = (
-        db.query(Project.id).filter(Project.slug == "vinothini-3d-ai-portfolio").first() is not None
-    )
-    if not has_new_slug:
-        legacy_proj = (
-            db.query(Project).filter(Project.slug == "3d-ai-developer-portfolio").first()
-        )
-        if legacy_proj is not None:
-            legacy_proj.slug = "vinothini-3d-ai-portfolio"
-            db.flush()
-
-    for project_data in DEFAULT_PROJECTS:
-        existing_proj = db.query(Project).filter(Project.slug == project_data["slug"]).first()
-        if existing_proj is None:
-            db.add(Project(**project_data))
+        is None
+    ):
+        # 1. Profile
+        profile = db.query(Profile).order_by(Profile.id.asc()).first()
+        if profile is None:
+            db.add(Profile(**DEFAULT_PROFILE))
         else:
-            for key, value in project_data.items():
-                if key != "slug":
-                    setattr(existing_proj, key, value)
+            for field in (
+                "full_name",
+                "headline",
+                "subheadline",
+                "bio",
+                "location",
+                "email",
+                "github_url",
+                "linkedin_url",
+                "availability_status",
+            ):
+                setattr(profile, field, DEFAULT_PROFILE[field])
 
-    # 3. Skills (safe in-place renames, remove superseded legacy dupes, then upsert/sync all 18)
-    for old_name, category, new_name in _LEGACY_SKILL_RENAMES:
-        target_exists = (
-            db.query(Skill.id)
-            .filter(Skill.name == new_name, Skill.category == category)
-            .first()
+        # 2. Projects (normalize legacy portfolio slug if present, then upsert 5 projects)
+        has_new_slug = (
+            db.query(Project.id).filter(Project.slug == "vinothini-3d-ai-portfolio").first()
             is not None
         )
-        legacy_skill = (
-            db.query(Skill)
-            .filter(Skill.name == old_name, Skill.category == category)
-            .first()
-        )
-        if legacy_skill is not None:
-            if target_exists:
-                db.delete(legacy_skill)
+        if not has_new_slug:
+            legacy_proj = (
+                db.query(Project).filter(Project.slug == "3d-ai-developer-portfolio").first()
+            )
+            if legacy_proj is not None:
+                legacy_proj.slug = "vinothini-3d-ai-portfolio"
+                db.flush()
+
+        for project_data in DEFAULT_PROJECTS:
+            existing_proj = db.query(Project).filter(Project.slug == project_data["slug"]).first()
+            if existing_proj is None:
+                db.add(Project(**project_data))
             else:
-                legacy_skill.name = new_name
-            db.flush()
+                for key, value in project_data.items():
+                    if key != "slug":
+                        setattr(existing_proj, key, value)
 
-    for skill_data in DEFAULT_SKILLS:
-        existing_skill = (
-            db.query(Skill)
-            .filter(Skill.name == skill_data["name"], Skill.category == skill_data["category"])
-            .first()
+        # 3. Skills (safe in-place renames, remove superseded legacy dupes, then upsert/sync all 18)
+        for old_name, category, new_name in _LEGACY_SKILL_RENAMES:
+            target_exists = (
+                db.query(Skill.id)
+                .filter(Skill.name == new_name, Skill.category == category)
+                .first()
+                is not None
+            )
+            legacy_skill = (
+                db.query(Skill)
+                .filter(Skill.name == old_name, Skill.category == category)
+                .first()
+            )
+            if legacy_skill is not None:
+                if target_exists:
+                    db.delete(legacy_skill)
+                else:
+                    legacy_skill.name = new_name
+                db.flush()
+
+        for skill_data in DEFAULT_SKILLS:
+            existing_skill = (
+                db.query(Skill)
+                .filter(Skill.name == skill_data["name"], Skill.category == skill_data["category"])
+                .first()
+            )
+            if existing_skill is None:
+                db.add(Skill(**skill_data))
+            else:
+                existing_skill.proficiency = skill_data["proficiency"]
+                existing_skill.icon = skill_data["icon"]
+                existing_skill.display_order = skill_data["display_order"]
+
+        # 4. Experience (remove deprecated upskilling entry, upsert default experience)
+        db.query(Experience).filter(Experience.role == "Full Stack Development Upskilling").delete(
+            synchronize_session=False
         )
-        if existing_skill is None:
-            db.add(Skill(**skill_data))
-        else:
-            existing_skill.proficiency = skill_data["proficiency"]
-            existing_skill.icon = skill_data["icon"]
-            existing_skill.display_order = skill_data["display_order"]
+        for exp_data in DEFAULT_EXPERIENCE:
+            existing_exp = (
+                db.query(Experience)
+                .filter(
+                    Experience.role == exp_data["role"], Experience.company == exp_data["company"]
+                )
+                .first()
+            )
+            if existing_exp is None:
+                db.add(Experience(**exp_data))
+            else:
+                existing_exp.period = exp_data["period"]
+                existing_exp.location = exp_data["location"]
+                existing_exp.description = exp_data["description"]
+                existing_exp.highlights = exp_data["highlights"]
+                existing_exp.display_order = exp_data["display_order"]
 
-    # 4. Experience (remove deprecated upskilling entry, upsert Stackly #1 & Sentient Scripts #2)
-    db.query(Experience).filter(Experience.role == "Full Stack Development Upskilling").delete(
-        synchronize_session=False
-    )
-    for exp_data in DEFAULT_EXPERIENCE:
-        existing_exp = (
+        db.add(SchemaMigration(version=RESUME_MIGRATION_VERSION))
+        db.commit()
+        applied_any = True
+
+    if (
+        db.query(SchemaMigration)
+        .filter(SchemaMigration.version == REMOVE_STACKLY_MIGRATION_VERSION)
+        .first()
+        is None
+    ):
+        legacy_company = "Stack" + "ly"
+        db.query(Experience).filter(Experience.company == legacy_company).delete(
+            synchronize_session=False
+        )
+        bi_exp = (
             db.query(Experience)
-            .filter(Experience.role == exp_data["role"], Experience.company == exp_data["company"])
+            .filter(
+                Experience.role == "BI Developer",
+                Experience.company == "Sentient Scripts Pvt. Ltd.",
+            )
             .first()
         )
-        if existing_exp is None:
-            db.add(Experience(**exp_data))
-        else:
-            existing_exp.period = exp_data["period"]
-            existing_exp.location = exp_data["location"]
-            existing_exp.description = exp_data["description"]
-            existing_exp.highlights = exp_data["highlights"]
-            existing_exp.display_order = exp_data["display_order"]
+        if bi_exp is not None:
+            bi_exp.display_order = 1
 
-    db.add(SchemaMigration(version=RESUME_MIGRATION_VERSION))
-    db.commit()
-    return True
+        db.add(SchemaMigration(version=REMOVE_STACKLY_MIGRATION_VERSION))
+        db.commit()
+        applied_any = True
+
+    return applied_any

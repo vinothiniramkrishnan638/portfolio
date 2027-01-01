@@ -60,11 +60,11 @@ The backend uses **10 InnoDB `utf8mb4` tables**: `admin_users`, `profiles`, `pro
    mysql+pymysql://<USER>:<PASSWORD>@<HOST>:4000/portfolio_db
    ```
    > **Automatic TLS & URL Normalization:** The backend automatically converts `mysql://` to `mysql+pymysql://`, strips incompatible URL query args (`ssl_ca`, `ssl_verify_cert`, `ssl_verify_identity`, `ssl-mode`, `ssl_mode`, `ssl`), and enables verified TLS via `certifi` whenever `DB_SSL_ENABLED=auto` sees a `tidbcloud.com` host (or SSL query params). You do **not** need to mount a CA file on Render.
-7. Leave `AUTO_CREATE_TABLES=true` and `AUTO_SEED=true` on first startup — FastAPI automatically creates all 10 tables and seeds Vinothini R's profile, 5 projects, 18 skills, 2 experience items (**Stackly** & **Sentient Scripts Pvt. Ltd.**), 2 education entries, 2 certifications, and initial admin user.
+7. Leave `AUTO_CREATE_TABLES=true` and `AUTO_SEED=true` on first startup — FastAPI automatically creates all 11 tables and seeds Vinothini R's profile, 5 projects, 18 skills, 1 experience item (**Sentient Scripts Pvt. Ltd.**), 2 education entries, 2 certifications, and initial admin user.
 
 ### Updating an Existing Deployed Database (`database/sync_resume_2026.sql`)
 
-If your TiDB Cloud / MySQL database was seeded before the 2026 resume update, run [`database/sync_resume_2026.sql`](../database/sync_resume_2026.sql) once in the TiDB SQL Editor (or MySQL CLI). It is **idempotent** and updates only `profiles`, `projects`, `skills`, and `experiences` (replacing old upskilling entry with **Stackly** `Jan 2026 – Oct 2026`), leaving `admin_users`, `contact_messages`, `ai_chat_logs`, `ai_tool_logs`, `educations`, and `certifications` untouched.
+If your TiDB Cloud / MySQL database was seeded before the resume update, run [`database/sync_resume_2026.sql`](../database/sync_resume_2026.sql) once in the TiDB SQL Editor (or MySQL CLI). It is **idempotent** and updates only `profiles`, `projects`, `skills`, and `experiences`, leaving `admin_users`, `contact_messages`, `ai_chat_logs`, `ai_tool_logs`, `educations`, and `certifications` untouched.
 
 ---
 

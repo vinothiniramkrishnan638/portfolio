@@ -189,23 +189,7 @@ INSERT INTO skills (name, category, proficiency, icon, display_order)
 SELECT 'Vercel / Render / Netlify / Aiven', 'Tools & Deployment', 88, 'cloud', 18 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM skills WHERE name = 'Vercel / Render / Netlify / Aiven' AND category = 'Tools & Deployment');
 
--- Experience (2 items)
-INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
-SELECT
-    'Full Stack Developer Intern',
-    'Stackly',
-    'Jan 2026 – Oct 2026',
-    'India',
-    'Developed full-stack modules across React JS, Python FastAPI, and MySQL from requirements through implementation, deployment, and verification.',
-    JSON_ARRAY(
-        'Developed full-stack modules (React JS, Python FastAPI, MySQL) from requirements through implementation and testing.',
-        'Completed and deployed a multi-role farm delivery platform across eight development modules.',
-        'Resolved defects and independently verified each module against written specifications.'
-    ),
-    1
-FROM DUAL
-WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'Full Stack Developer Intern' AND company = 'Stackly');
-
+-- Experience (1 item)
 INSERT INTO experiences (role, company, period, location, description, highlights, display_order)
 SELECT
     'BI Developer',
@@ -214,7 +198,7 @@ SELECT
     'India',
     'Supported reporting and data analysis initiatives.',
     JSON_ARRAY('Supported reporting and data analysis initiatives.'),
-    2
+    1
 FROM DUAL
 WHERE NOT EXISTS (SELECT 1 FROM experiences WHERE role = 'BI Developer' AND company = 'Sentient Scripts Pvt. Ltd.');
 
